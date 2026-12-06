@@ -24,10 +24,23 @@ The assistant becomes a facilitator of the process — not a replacement for the
 - prepares **phase reviews** and **traceability audits** (requirements without test, orphan
   tests, reused IDs), leaving the decision to a human reviewer;
 - adapts to the category through **profiles** — open by design: if your category is not there,
-  the `edf-profile` skill builds one with you.
+  the `edf-profile` skill builds one with you;
+- shows the project **visually**: a progress line and diagrams in the chat, and a status report
+  (HTML, printable to PDF) with phases, indicators, their evolution over time and the
+  traceability matrix with every gap highlighted;
+- works with the tools teams already use: imports a requirement spreadsheet (Excel, Google
+  Sheets, CSV) and exports the matrix to Excel; a ready **GitHub Actions** workflow checks the
+  traceability on every push;
+- adds an optional **safety module** (hazard analysis, safety levels, fault-injection tests) for
+  safety-critical systems;
+- runs in Claude (Code, Cowork, claude.ai), in OpenAI's Codex and ChatGPT, and on free plans
+  through a Project kit; the checks also run from the command line, with nothing to install
+  beyond Python.
 
 It is deliberately strict about sources: no invented rule items, standard clauses or measured
 values. Estimates are marked preliminary with a revision condition.
+
+Version history: [Releases](https://github.com/competition-embedded-framework/edf-plugin/releases).
 
 ## Contents
 
@@ -126,17 +139,6 @@ thesis, and the category's rulebook always prevails. The AI organises the analys
 off safety**.
 
 High-voltage traction is outside in every case.
-
-## Roadmap
-
-1. ~~Skills, templates, profiles~~ (v0.1) and ~~safety module~~ (v0.2)
-2. ~~**MCP server** with deterministic checks~~ (v0.3) — also usable as a CLI in CI
-   and ~~OpenAI manifests + standalone skill ZIPs~~ (v0.4) and ~~Project kit~~ (v0.4.1)
-   and ~~visual status report + visual summaries in the chat~~ (v0.5) and ~~report history,
-   spreadsheet import/export, GitHub Actions workflow, self-check~~ (v0.7)
-3. **Optional knowledge search** over the team's own material (rulebooks, datasheets, past cycles)
-   as an MCP tool
-4. Validation with a team of another category
 
 ## Reference application
 

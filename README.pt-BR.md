@@ -24,10 +24,23 @@ O assistente vira um facilitador do processo, sem substituir o julgamento da equ
 - prepara as **revisões de fase** e as **auditorias de rastreabilidade** (requisito sem ensaio,
   ensaio órfão, identificador reutilizado), deixando a decisão para um revisor humano;
 - se adapta à categoria por **perfis**, que são abertos: se a sua categoria não estiver lá, a skill
-  `edf-profile` monta um perfil junto com a equipe.
+  `edf-profile` monta um perfil junto com a equipe;
+- mostra o projeto **de forma visual**: linha de progresso e diagramas no chat, e um relatório de
+  situação (HTML, que pode ser impresso em PDF) com as fases, os indicadores, a evolução ao longo do
+  tempo e a matriz de rastreabilidade com cada lacuna destacada;
+- trabalha com as ferramentas que as equipes já usam: importa a planilha de requisitos (Excel,
+  Google Sheets, CSV) e exporta a matriz para Excel; um workflow pronto do **GitHub Actions**
+  verifica a rastreabilidade a cada push;
+- tem um **módulo de segurança** opcional (análise de perigos, níveis de segurança, ensaios com
+  injeção de falhas) para sistemas críticos;
+- funciona no Claude (Code, Cowork, claude.ai), no Codex e no ChatGPT da OpenAI e, nos planos
+  gratuitos, por um kit de Projeto; as verificações também rodam pela linha de comando, sem instalar
+  nada além do Python.
 
 Ele é propositalmente rigoroso com as fontes: não inventa item de regulamento, cláusula de norma nem
 valor medido. Estimativas ficam marcadas como preliminares, com condição de revisão.
+
+Histórico de versões: [Releases](https://github.com/competition-embedded-framework/edf-plugin/releases).
 
 ## Conteúdo
 
@@ -135,16 +148,6 @@ o regulamento da categoria sempre prevalece. A IA organiza a análise; **quem as
 pessoa**.
 
 A tração de alta tensão fica fora em qualquer caso.
-
-## Próximos passos
-
-1. ~~Skills, modelos e perfis~~ (v0.1) e ~~módulo de segurança~~ (v0.2)
-2. ~~**Servidor MCP** com verificações determinísticas~~ (v0.3), que também roda pela linha de
-   comando, em integração contínua, e ~~manifestos da OpenAI + ZIPs das skills~~ (v0.4) e ~~kit de Projeto~~ (v0.4.1), e ~~relatório visual + resumos visuais no chat~~ (v0.5), e ~~histórico no relatório, planilhas,
-   workflow do GitHub Actions, diagnóstico~~ (v0.7)
-3. **Busca opcional no material da própria equipe** (regulamentos, folhas de dados, ciclos
-   anteriores) como ferramenta do MCP
-4. Validação com uma equipe de outra categoria
 
 ## Aplicação de referência
 
