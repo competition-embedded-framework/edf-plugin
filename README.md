@@ -8,8 +8,10 @@ that reads Agent Skills) guide a student team through the
 for the low-voltage electronics of competition vehicles — **Baja SAE, Formula SAE / Formula
 Student, drones, rockets, robots or any other category**.
 
-> **Status:** v0.1, draft. Built from Chapter 5 of the thesis (Poli-USP, 2026). The framework
+> **Status:** v0.4, draft. Built from Chapter 5 of the thesis (Poli-USP, 2026). The framework
 > documents will be final once the thesis is approved.
+
+**New here?** Install it (below), then read the [team usage guide](docs/USAGE.md).
 
 ## What it does
 
