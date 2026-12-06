@@ -39,8 +39,30 @@ valor medido. Estimativas ficam marcadas como preliminares, com condição de re
 | `templates/` | Estrutura do projeto, documentos das fases, registros (DEC, NC, LL, TST), ata de revisão, matriz de rastreabilidade e segurança (lista de perigos, FMEA, resumo de segurança) |
 | `mcp-server/` | [Servidor MCP e linha de comando](mcp-server/README.md) com verificações determinísticas: auditoria da rastreabilidade, critério de transição, próximo identificador livre, cobertura, auditoria de segurança |
 | `profiles/` | Exemplos: [Baja SAE](profiles/baja-sae.yaml), [Fórmula SAE](profiles/formula-sae.yaml), [drones](profiles/drone-uav.yaml), [foguetemodelismo](profiles/rocketry.yaml) e o [modelo](profiles/_template.yaml) para qualquer outra |
+| `.claude-plugin/`, `plugin.json`, `.agents/plugins/` | Manifestos e marketplaces para o Claude e para a OpenAI (Codex, ChatGPT), sobre os mesmos arquivos |
+| `scripts/build_skill_zips.py` | Gera um ZIP independente por skill, para envio (claude.ai, ChatGPT) |
 
 ## Instalação
+
+Escolha a linha do assistente que a equipe usa. As **skills** funcionam em todos; o **servidor MCP
+`edf`** (verificações determinísticas: auditoria da rastreabilidade, critérios de transição,
+próximo identificador livre, cobertura) só roda onde o assistente consegue iniciar um programa no
+computador. Sem ele as skills continuam funcionando e as verificações são feitas à mão.
+
+| Assistente | Skills | Verificações MCP | Como |
+|---|---|---|---|
+| Claude Code | sim | sim | marketplace (abaixo) |
+| App desktop do Claude (Cowork) | sim | sim¹ | marketplace (abaixo) |
+| claude.ai no navegador ou celular | sim | não | enviar os ZIPs das skills |
+| OpenAI Codex | sim | sim¹ | marketplace (abaixo) |
+| App desktop do ChatGPT | sim | sim¹ | diretório de Plugins |
+| ChatGPT no navegador | sim | não² | ZIPs das skills |
+| Qualquer assistente sem suporte a skills | como contexto | não | passar os arquivos `SKILL.md` |
+
+¹ Precisa de Python 3.10 ou mais novo com `pip install "mcp>=1.2,<3" pyyaml` em cada computador.
+Testado no Claude Code; nos outros apps, confira se as ferramentas `edf` aparecem e, se não, use a
+configuração manual abaixo.
+² O ChatGPT no navegador só se conecta a servidores MCP hospedados na internet.
 
 **Claude Code**
 
@@ -49,21 +71,39 @@ valor medido. Estimativas ficam marcadas como preliminares, com condição de re
 /plugin install edf@competition-embedded-framework
 ```
 
+**App desktop do Claude**: *Customize → Plugins → Add marketplace*, digite
+`competition-embedded-framework/edf-plugin` e instale o **edf**. Nos planos Team/Enterprise o dono
+da organização pode adicionar para todos (*Organization settings → Plugins & skills →
+Marketplaces*).
+
+**Codex**
+
+```
+codex plugin marketplace add competition-embedded-framework/edf-plugin
+```
+
+e instale o **edf** pelo `/plugins`. O **app desktop do ChatGPT** mostra o mesmo marketplace no
+diretório de Plugins. O repositório tem os dois manifestos (`.claude-plugin/` para o Claude,
+`plugin.json` + `.agents/plugins/marketplace.json` para a OpenAI) sobre as mesmas skills e modelos.
+
+**claude.ai ou ChatGPT no navegador**: baixe os ZIPs da
+[última release](https://github.com/competition-embedded-framework/edf-plugin/releases/latest), um
+por skill, e envie um por um (claude.ai: *Customize → Skills → + → Upload a skill*; precisa de plano
+pago com execução de código ligada). Cada ZIP leva a própria cópia dos modelos e perfis em
+`assets/`. Comece pelo `edf-start`; para gerar os ZIPs você mesmo, `python
+scripts/build_skill_zips.py`.
+
+**Servidor MCP configurado à mão** (qualquer cliente que rode servidores MCP locais): veja
+[mcp-server/README.md](mcp-server/README.md). No Codex, em `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.edf]
+command = "python"
+args = ["-m", "edf_mcp.server"]
+env = { PYTHONPATH = "C:/caminho/para/edf-plugin/mcp-server/src", EDF_PLUGIN_ROOT = "C:/caminho/para/edf-plugin" }
+```
+
 Depois, no repositório da equipe: *"Vamos começar o projeto de eletrônica com o EDF"*.
-
-O plugin também registra o **servidor MCP `edf`**, com as verificações determinísticas. Ele precisa
-de Python 3.10 ou mais novo e de `pip install "mcp>=1.2,<3" pyyaml`; sem isso as skills continuam
-funcionando e as verificações são feitas à mão. Detalhes e configuração para outros clientes MCP em
-[mcp-server/README.md](mcp-server/README.md).
-
-**Apps do Claude (claude.ai, desktop)**: compacte cada pasta de `skills/` em um .zip e envie em
-Configurações → Capacidades → Skills. Mantenha `templates/` e `profiles/` nos arquivos do projeto
-ou no repositório.
-
-**Outros assistentes**: as skills seguem o formato aberto Agent Skills (`SKILL.md` com nome e
-descrição), que vários assistentes de programação leem. Onde isso não for suportado, passe ao
-assistente como contexto o `skills/edf-start/references/framework-base.md` e o `SKILL.md` da fase em
-que estiver.
 
 As skills estão em inglês para servir a equipes de qualquer país; o assistente responde no idioma de
 quem pergunta.
@@ -88,7 +128,7 @@ A tração de alta tensão fica fora em qualquer caso.
 
 1. ~~Skills, modelos e perfis~~ (v0.1) e ~~módulo de segurança~~ (v0.2)
 2. ~~**Servidor MCP** com verificações determinísticas~~ (v0.3), que também roda pela linha de
-   comando, em integração contínua
+   comando, em integração contínua, e ~~manifestos da OpenAI + ZIPs das skills~~ (v0.4)
 3. **Busca opcional no material da própria equipe** (regulamentos, folhas de dados, ciclos
    anteriores) como ferramenta do MCP
 4. Validação com uma equipe de outra categoria

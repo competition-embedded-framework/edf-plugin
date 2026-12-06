@@ -39,8 +39,29 @@ values. Estimates are marked preliminary with a revision condition.
 | `templates/` | Project skeleton, phase documents, records (DEC, NC, LL, TST), review record, traceability matrix, safety (hazard log, FMEA, safety summary) |
 | `mcp-server/` | [MCP server and CLI](mcp-server/README.md) with deterministic checks: traceability audit, transition criterion, next free ID, coverage, safety audit |
 | `profiles/` | Examples: [Baja SAE](profiles/baja-sae.yaml), [Formula SAE](profiles/formula-sae.yaml), [drones](profiles/drone-uav.yaml), [rocketry](profiles/rocketry.yaml), and the [template](profiles/_template.yaml) for anything else |
+| `.claude-plugin/`, `plugin.json`, `.agents/plugins/` | Manifests and marketplaces for Claude and for OpenAI (Codex, ChatGPT), over the same files |
+| `scripts/build_skill_zips.py` | Builds one standalone ZIP per skill for upload (claude.ai, ChatGPT) |
 
 ## Install
+
+Pick the line for the assistant your team uses. The **skills** work everywhere; the **`edf` MCP
+server** (deterministic checks: traceability audit, transition criteria, next free ID, coverage)
+runs only where the assistant can start a program on your computer. Without it the skills still
+work and the checks are done by hand.
+
+| Assistant | Skills | MCP checks | How |
+|---|---|---|---|
+| Claude Code | yes | yes | marketplace (below) |
+| Claude desktop app (Cowork) | yes | yes¹ | marketplace (below) |
+| claude.ai in the browser or phone | yes | no | upload the skill ZIPs |
+| OpenAI Codex | yes | yes¹ | marketplace (below) |
+| ChatGPT desktop app | yes | yes¹ | Plugins directory |
+| ChatGPT in the browser | yes | no² | skill ZIPs |
+| Any assistant, no skills support | as context | no | give it the `SKILL.md` files |
+
+¹ Needs Python ≥ 3.10 with `pip install "mcp>=1.2,<3" pyyaml` on each computer. Tested in Claude
+Code; in the other apps, check that the `edf` tools show up and use the manual setup below if not.
+² ChatGPT in the browser only connects to MCP servers hosted on the internet.
 
 **Claude Code**
 
@@ -49,20 +70,37 @@ values. Estimates are marked preliminary with a revision condition.
 /plugin install edf@competition-embedded-framework
 ```
 
+**Claude desktop app** — *Customize → Plugins → Add marketplace*, enter
+`competition-embedded-framework/edf-plugin`, then install **edf**. On Team/Enterprise plans an owner
+can add it for everyone (*Organization settings → Plugins & skills → Marketplaces*).
+
+**Codex**
+
+```
+codex plugin marketplace add competition-embedded-framework/edf-plugin
+```
+
+then install **edf** from `/plugins`. The **ChatGPT desktop app** lists the same marketplace in its
+Plugins directory. The repository carries both manifests (`.claude-plugin/` for Claude,
+`plugin.json` + `.agents/plugins/marketplace.json` for OpenAI) over the same skills and templates.
+
+**claude.ai or ChatGPT in the browser** — download the ZIPs from the
+[latest release](https://github.com/competition-embedded-framework/edf-plugin/releases/latest), one
+per skill, and upload each one (claude.ai: *Customize → Skills → + → Upload a skill*; needs a paid
+plan with code execution on). Each ZIP carries its own copy of the templates and profiles under
+`assets/`. Start with `edf-start`; build them yourself with `python scripts/build_skill_zips.py`.
+
+**MCP server set up by hand** (any client that runs local MCP servers) — see
+[mcp-server/README.md](mcp-server/README.md). For Codex, in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.edf]
+command = "python"
+args = ["-m", "edf_mcp.server"]
+env = { PYTHONPATH = "C:/path/to/edf-plugin/mcp-server/src", EDF_PLUGIN_ROOT = "C:/path/to/edf-plugin" }
+```
+
 Then, in your team's repository: *"Let's start the electronics project with EDF"*.
-
-The plugin also registers the **`edf` MCP server** (deterministic checks). It needs Python ≥ 3.10
-and `pip install "mcp>=1.2,<3" pyyaml`; without them the skills still work and the checks are done by
-hand. Details and setup for other MCP clients: [mcp-server/README.md](mcp-server/README.md).
-
-**Claude apps (claude.ai, desktop)** — zip each folder under `skills/` and upload it in
-Settings → Capabilities → Skills. Keep `templates/` and `profiles/` in your project files or
-repository.
-
-**Other assistants** — the skills follow the open Agent Skills format (`SKILL.md` with a name and
-description), which several coding assistants read. Where that is not supported, give the assistant
-`skills/edf-start/references/framework-base.md` and the phase `SKILL.md` you are working on as
-context.
 
 ## Scope
 
@@ -83,6 +121,7 @@ High-voltage traction is outside in every case.
 
 1. ~~Skills, templates, profiles~~ (v0.1) and ~~safety module~~ (v0.2)
 2. ~~**MCP server** with deterministic checks~~ (v0.3) — also usable as a CLI in CI
+   and ~~OpenAI manifests + standalone skill ZIPs~~ (v0.4)
 3. **Optional knowledge search** over the team's own material (rulebooks, datasheets, past cycles)
    as an MCP tool
 4. Validation with a team of another category
