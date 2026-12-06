@@ -134,9 +134,23 @@ Then:
 If the `edf` MCP tools are available, **use them instead of counting or numbering by hand**:
 `project_status` (step 1), `next_id` before creating any REQ/FUN/MOD/INT/DEC/TST/NC/LL/HAZ,
 `create_record` for DEC/NC/LL/TST files, `trace_audit`, `check_transition`, `coverage`,
-`safety_level`, `safety_audit` and `render_report`. They find gaps; they never approve. Without the
-server, the same checks run as `python -m edf_mcp.cli …` (see the plugin's `mcp-server/README.md`),
-or by hand.
+`safety_level`, `safety_audit` and `render_report`. They find gaps; they never approve.
+
+**Without the MCP tools but with a shell** (Cowork, Claude Code and similar can run commands), run
+the same checks from the plugin's own code — it needs only Python and PyYAML, not the `mcp`
+package:
+
+```
+PYTHONPATH=<plugin>/mcp-server/src python -m edf_mcp.cli report --root <team repo> --lang pt
+PYTHONPATH=<plugin>/mcp-server/src python -m edf_mcp.cli gate|audit|coverage|safety|status --root <team repo>
+PYTHONPATH=<plugin>/mcp-server/src python -m edf_mcp.cli next-id DEC --root <team repo>
+```
+
+`<plugin>` is two levels above this skill's folder (`../../mcp-server/src` from here); if the
+path is not obvious, search for the folder that contains `edf_mcp/cli.py`. On Windows set the
+variable with `set PYTHONPATH=…` / `$env:PYTHONPATH=…`. If PyYAML is missing, `pip install pyyaml`.
+Tell the user once that the MCP server is not connected (plugin → *Connectors*), then go on with
+the CLI. Count by hand only when no command can run.
 
 ## 4. Showing progress visually
 
@@ -149,13 +163,14 @@ People follow a project better when they can see it. Do this without being asked
 - **Diagrams** (context, architecture, power, data flow) as Mermaid blocks in the chat and in the
   document, so they render where the team reads them.
 - **The status report** — when the user asks for the status, at the end of a work session and at
-  every phase review, run `render_report` (`lang` = the user's language, `pt` or `en`). It writes
+  every phase review, run `render_report` (or, without the MCP tools, `edf_mcp.cli report` as in §3) (`lang` = the user's language, `pt` or `en`). It writes
   `reports/edf-status.html`: phase timeline, indicators, the current phase's criterion, the
   colour-coded traceability matrix, records and safety. Tell the user the path, that it opens in any
   browser and that Ctrl+P → *Save as PDF* gives a PDF. Where the app can show HTML files or
   artifacts, open it for them. The report is built by code from the files: never write a status
   report by hand when the tool exists, and never present it as an approval.
-- **Without the MCP server**, write the same summary in the chat with the fixed layout: phase line,
+- **Only if neither the tool nor the CLI can run**, write the same summary in the chat with the
+  fixed layout: phase line,
   indicators (requirements, % verified, % critical verified, open NCs, DECs), the current phase's
   criterion as a table with ok / missing / fail / people decide, and the requirements with gaps.
 

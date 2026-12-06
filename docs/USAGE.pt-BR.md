@@ -120,6 +120,6 @@ seguro.
 | Sintoma | O que fazer |
 |---|---|
 | O assistente não usa o framework | Diga "usando o EDF" no pedido, ou confira se o plugin está instalado e ativo |
-| "Não tenho as ferramentas edf" | O servidor MCP não subiu: conecte o **edf** na aba *Connectors* do plugin e confira se o Python tem `mcp` e `pyyaml`. As skills funcionam sem ele, com as verificações feitas à mão |
+| "Não tenho as ferramentas edf" / sem relatório | O servidor MCP não subiu: conecte o **edf** na aba *Connectors* do plugin e confira se o Python tem `mcp` e `pyyaml`. Enquanto isso, onde o assistente roda comandos (Cowork, Claude Code), ele usa a linha de comando do plugin para as verificações e o relatório; nos outros, conta à mão |
 | Ele numerou um DEC ou REQ repetido | Peça para conferir com `next_id`, ou informe o maior número existente |
 | A conversa ficou longa e ele "esqueceu" coisas | Peça o resumo do estado, salve no `edf.yaml` e comece uma conversa nova |
