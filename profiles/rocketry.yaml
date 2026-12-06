@@ -32,9 +32,13 @@ scope:
     - flight data acquisition and logging (payload/avionics telemetry)
     - telemetry, tracking and ground station
     - low-voltage power for these systems
-  out_of_scope_safety_critical:
+  safety_critical_systems:        # outside the base framework; in scope only with the safety module (edf-safety)
     - name: "recovery deployment (altimeters firing e-matches), arming"
       interface_note: "may read their state; never share a power source or a failure mode with them unless designed under the rules"
+      rule_requirements:
+        - {rule: "redundant recovery electronics, independent power and arming; commercial altimeter required for at least one channel in some competitions", item: "", status: to-confirm}
+      typical_hazards: ["deployment during powered ascent (commission)", "no deployment at apogee (omission)", "premature ignition of charges while handling on the pad", "brown-out resets the altimeter in flight"]
+      prefer_commercial: true
     - name: "ignition system and launch control"
       interface_note: "ground-side; separate"
     - name: "propulsion control (valves) in hybrid/liquid rockets"

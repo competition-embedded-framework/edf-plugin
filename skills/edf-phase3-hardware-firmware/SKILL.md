@@ -96,3 +96,8 @@ link.
 
 See the artifact table in [references/checklists.md](references/checklists.md); use
 `edf-phase-review` to run it.
+
+## Safety module
+
+If `safety_module.enabled` is true in `edf.yaml`, also apply `../edf-safety/SKILL.md` for this
+phase: design FMEA for L2/L3 boards, watchdog and brown-out handling, defined power-up/down state, safe state in the state machine, full coding standard + static analysis on safety code, second-person code review.

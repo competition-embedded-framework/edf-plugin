@@ -32,7 +32,7 @@ scope:
     - telemetry and ground-station software
     - companion computer services that are not flight-critical
     - low-voltage power distribution for these systems
-  out_of_scope_safety_critical:
+  safety_critical_systems:        # outside the base framework; in scope only with the safety module (edf-safety)
     - name: "flight controller, ESCs and motors, attitude control"
       interface_note: "read telemetry (e.g. MAVLink) — do not modify control loops under this framework"
     - name: "RC link, failsafe, return-to-home, flight termination"

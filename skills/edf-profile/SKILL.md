@@ -7,7 +7,7 @@ description: Create or adapt a competition profile for the Embedded Design Frame
 
 A profile tells the phase skills what is **specific to a category**: the rulebooks to read, the
 environmental reference, how to split the vehicle into sectors, power and radio constraints, typical
-variables and which systems are safety-critical (out of scope). The framework's process is the same
+variables and which systems are safety-critical (outside the base framework, inside with the safety module). The framework's process is the same
 for every category; only the profile changes.
 
 The plugin ships examples in `../../profiles/` — Baja SAE, Formula SAE/Student, drones, rocketry.
@@ -22,9 +22,11 @@ The plugin ships examples in `../../profiles/` — Baja SAE, Formula SAE/Student
 - Record **document, version and date read** for every rulebook. Rulebooks change every season.
 - Profiles are **hints for Phase 1**, never requirements themselves. Every value used in the DPR
   still needs its own source line.
-- Keep the framework's scope: list the **safety-critical systems** of the category explicitly as out
-  of scope (flight controller, ignition, recovery deployment, e-stop, HV traction…), with the
-  interfaces the electronics may have with them.
+- List the category's **safety-critical systems** explicitly (`safety_critical_systems`: flight
+  controller, ignition, arming and recovery deployment, e-stop, shutdown circuit…), with the
+  interfaces the electronics have with them, the **rulebook safety items**, typical hazards and
+  whether the rules favour a certified/commercial unit. They are outside the base framework and enter
+  only with the safety module (`edf-safety`). HV traction stays outside in every case.
 
 ## Procedure
 

@@ -35,7 +35,8 @@ valor medido. Estimativas ficam marcadas como preliminares, com condição de re
 | `skills/edf-phase1-prerequisites` … `edf-phase7-documentation` | Uma skill por fase, com métodos e listas de verificação |
 | `skills/edf-phase-review` | Revisão do critério de transição e auditoria da rastreabilidade |
 | `skills/edf-profile` | Cria ou adapta o perfil de qualquer categoria |
-| `templates/` | Estrutura do projeto, documentos das fases, registros (DEC, NC, LL, TST), ata de revisão e matriz de rastreabilidade |
+| `skills/edf-safety` | Módulo de segurança opcional, para sistemas críticos |
+| `templates/` | Estrutura do projeto, documentos das fases, registros (DEC, NC, LL, TST), ata de revisão, matriz de rastreabilidade e segurança (lista de perigos, FMEA, resumo de segurança) |
 | `profiles/` | Exemplos: [Baja SAE](profiles/baja-sae.yaml), [Fórmula SAE](profiles/formula-sae.yaml), [drones](profiles/drone-uav.yaml), [foguetemodelismo](profiles/rocketry.yaml) e o [modelo](profiles/_template.yaml) para qualquer outra |
 
 ## Instalação
@@ -63,11 +64,19 @@ quem pergunta.
 
 ## Escopo
 
-Eletrônica de baixa tensão: instrumentação, aquisição e registro de dados, telemetria, interfaces
-com o piloto e com a equipe de apoio e a alimentação desses sistemas. **Fora do escopo:** tração de
-alta tensão e controle crítico para a segurança (controladora de voo, ignição e acionamento da
-recuperação, parada de emergência, controle de freio ou acelerador), que seguem normas e regras
-próprias. O framework documenta só as interfaces com eles.
+**Framework base:** eletrônica de baixa tensão: instrumentação, aquisição e registro de dados,
+telemetria, interfaces com o piloto e com a equipe de apoio e a alimentação desses sistemas.
+
+**Módulo de segurança opcional** (`skills/edf-safety`): inclui no escopo os sistemas de baixa
+tensão críticos para a segurança: controladora de voo e failsafes, armamento e acionamento da
+recuperação de foguetes, ignição, parada de emergência, circuito de desligamento. Ele acrescenta às
+mesmas sete fases a análise de perigos, os níveis de integridade L1 a L3, o estado seguro, a
+independência, uma verificação mais rigorosa e um **revisor de segurança independente obrigatório**.
+É inspirado na ISO 26262 e na IEC 61508, mas não é conformidade com elas, não foi avaliado no TCC, e
+o regulamento da categoria sempre prevalece. A IA organiza a análise; **quem assina a segurança é uma
+pessoa**.
+
+A tração de alta tensão fica fora em qualquer caso.
 
 ## Próximos passos
 

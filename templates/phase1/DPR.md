@@ -101,8 +101,8 @@ Conflicts found and DECs: __ . Last re-check after a new REQ: [date].
 Index by family: acquisition (REQ-…), logging (…), telemetry (…), interface (…), power (…),
 robustness (…), regulatory (…).
 
-| ID | Title (≤ 5 words) | Family | Statement ("shall", quantity, value, unit) | Type | Origin | Justification | Priority | Verification method (for tests: start instant, statistic, repetitions, ambient) | Status | Version |
-|---|---|---|---|---|---|---|---|---|---|---|
+| ID | Title (≤ 5 words) | Family | Safety level (QM, L1–L3, only with the safety module) | Statement ("shall", quantity, value, unit) | Type | Origin | Justification | Priority | Verification method (for tests: start instant, statistic, repetitions, ambient) | Status | Version |
+|---|---|---|---|---|---|---|---|---|---|---|---|
 
 ## 10. Version history
 

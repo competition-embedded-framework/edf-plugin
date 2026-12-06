@@ -10,6 +10,12 @@ project:
   electronics_members: 0
   reviewer: ""                   # someone who does not write the artifacts (advisor, other subsystem)
 
+safety_module:                   # optional extension (skill edf-safety), not evaluated in the thesis
+  enabled: false
+  systems: []                    # safety-critical systems designed by the team
+  safety_reviewer: ""            # qualified, outside the electronics subteam
+  decision: ""                   # DEC that enabled it
+
 tailoring_dec: DEC-001           # opening decision: what was reduced and why, which modules go to validation
 
 phases:

@@ -76,3 +76,8 @@ Principle: **work from the interfaces inwards** — systems usually fail at the 
 
 On approval: DAT → v1.0, Phases 3–5 may start. Later interface changes need a new DAT version and
 notice to the affected phases. Complete the per-module ISO designation in the DPR robustness matrix.
+
+## Safety module
+
+If `safety_module.enabled` is true in `edf.yaml`, also apply `../edf-safety/SKILL.md` for this
+phase: allocate safety requirements to elements independent from non-safety functions, decide redundancy/interlocks (hierarchy of controls), architecture FMEA, safety DEC.

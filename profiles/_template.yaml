@@ -30,9 +30,12 @@ scope:
     - telemetry
     - driver/pilot/operator and crew interfaces
     - low-voltage power distribution for these systems
-  out_of_scope_safety_critical:   # designed under their own rules; document only the interfaces
+  safety_critical_systems:        # outside the base framework; in scope only with the safety module (edf-safety)
     - name: ""
-      interface_note: ""
+      interface_note: ""          # what the base framework documents about it
+      rule_requirements: []       # rulebook safety items (redundancy, arming, kill switch...), each with item and status
+      typical_hazards: []         # starting points for the hazard log if the safety module is enabled
+      prefer_commercial: false    # true when the rules require or strongly favour a certified/commercial unit
 
 environment:
   reference_standards:            # structure and severity references, not certification

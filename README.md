@@ -35,7 +35,8 @@ values. Estimates are marked preliminary with a revision condition.
 | `skills/edf-phase1-prerequisites` … `edf-phase7-documentation` | One skill per phase, with methods and checklists |
 | `skills/edf-phase-review` | Transition criterion review and traceability audit |
 | `skills/edf-profile` | Create or adapt a profile for any category |
-| `templates/` | Project skeleton, phase documents, records (DEC, NC, LL, TST), review record, traceability matrix |
+| `skills/edf-safety` | Optional safety module for safety-critical systems |
+| `templates/` | Project skeleton, phase documents, records (DEC, NC, LL, TST), review record, traceability matrix, safety (hazard log, FMEA, safety summary) |
 | `profiles/` | Examples: [Baja SAE](profiles/baja-sae.yaml), [Formula SAE](profiles/formula-sae.yaml), [drones](profiles/drone-uav.yaml), [rocketry](profiles/rocketry.yaml), and the [template](profiles/_template.yaml) for anything else |
 
 ## Install
@@ -60,11 +61,18 @@ context.
 
 ## Scope
 
-Low-voltage electronics: instrumentation, data acquisition and logging, telemetry, driver and crew
-interfaces, and their power distribution. **Out of scope:** high-voltage traction and
-safety-critical control (flight controllers, ignition and recovery deployment, e-stops, brake or
-throttle control) — they follow their own standards and rules. The framework documents only the
-interfaces with them.
+**Base framework:** low-voltage electronics — instrumentation, data acquisition and logging,
+telemetry, driver and crew interfaces, and their power distribution.
+
+**Optional safety module** (`skills/edf-safety`): brings safety-critical low-voltage systems into
+scope — flight controllers and failsafes, rocket arming and recovery deployment, ignition, e-stops,
+shutdown circuits. It adds hazard analysis, integrity levels L1–L3, safe states, independence,
+stricter verification and a **mandatory independent safety reviewer** to the same seven phases.
+It is inspired by ISO 26262 / IEC 61508 but is not compliance with them, was not evaluated in the
+thesis, and the category's rulebook always prevails. The AI organises the analysis; **a person signs
+off safety**.
+
+High-voltage traction is outside in every case.
 
 ## Roadmap
 

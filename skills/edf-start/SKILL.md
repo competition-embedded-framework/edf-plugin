@@ -23,8 +23,10 @@ Answer in the user's language. Keep IDs (REQ, FUN, MOD, INT, DEC, TST, NC, LL) a
 - **Do not invent rule items, standard clauses or measured values.** When a value comes from a
   rulebook or a standard, ask the team for the document (or read it if provided) and cite version
   and item. When you estimate, mark it *preliminary* with a revision condition.
-- **Safety-critical control is out of scope** (flight controller, ignition, recovery deployment,
-  e-stop, HV traction). Document interfaces with those systems; do not design them.
+- **Safety-critical systems** (flight controller, ignition, arming and recovery deployment, e-stop,
+  shutdown circuit) are designed **only with the safety module enabled** (`edf-safety`) and a named
+  safety reviewer. Without it, document only their interfaces. HV traction is always outside.
+  Never approve a safety artifact or call a system safe — a person signs off.
 - Respect the phase order. Work ahead is allowed only as *provisional* and recorded.
 
 ## 1. Find out where the project is
@@ -46,6 +48,7 @@ over to the matching phase skill:
 | 7 Technical documentation | `edf-phase7-documentation` |
 | Closing any phase | `edf-phase-review` |
 | New or adapted category | `edf-profile` |
+| Safety-critical systems (if enabled) | `edf-safety` |
 
 **If it does not exist**, set the project up (next section).
 
@@ -60,6 +63,8 @@ Ask, in one short round (skip what the user already said):
    subteam can review (advisor, another subsystem).
 4. Is there anything from previous cycles (documents, boards, code, data, lessons)?
 5. Deadline of the cycle (next competition date).
+6. Will the team design any **safety-critical** system (one whose failure can hurt someone or
+   destroy the vehicle)? If yes, who can act as the qualified safety reviewer? → `edf-safety`.
 
 Then:
 
@@ -78,7 +83,9 @@ Then:
    are never dropped**.
 4. **Previous cycle.** If old material exists, list it in `phase1-prerequisites/inputs.md` as
    input to Phase 1 (lessons, measured data, existing modules).
-5. Tell the team the next step: Phase 1, starting with the regulatory reading and the variable
+5. If safety-critical systems are in scope, follow `edf-safety` → *Enabling* (flag in
+   `edf.yaml`, DEC, safety reviewer, `safety/` folder).
+6. Tell the team the next step: Phase 1, starting with the regulatory reading and the variable
    selection.
 
 ## 3. Keeping `edf.yaml` honest

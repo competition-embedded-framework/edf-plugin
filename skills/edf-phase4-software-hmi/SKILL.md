@@ -72,3 +72,8 @@ code or config file that implements them and the test or user evaluation that ve
 | Data format specification | Header and channels | Consistent with the current DAT data dictionary |
 | Post-session analysis routine | Import, synchronisation, derived quantities | Processes the reference files without error |
 | Verification and evaluation report | Tests, latency, SUS or observation, fixes | Latency and refresh within requirements; critical problems solved |
+
+## Safety module
+
+If `safety_module.enabled` is true in `edf.yaml`, also apply `../edf-safety/SKILL.md` for this
+phase: safety alerts each with a defined operator response; no safety decision may depend on the HMI or the telemetry link.

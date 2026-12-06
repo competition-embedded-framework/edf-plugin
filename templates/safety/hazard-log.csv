@@ -1,0 +1,2 @@
+haz_id,system,function,operating_phase,failure_type,hazardous_event,consequence,S,E,C,level,rule_item,safety_goal,safe_state,measures,reqs,tests,status,notes
+HAZ-001,,,,omission|commission|early|late|wrong-value|stuck,,,,,,QM|L1|L2|L3,,,,,,,open|mitigated|justified,

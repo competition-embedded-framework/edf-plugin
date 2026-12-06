@@ -68,3 +68,8 @@ learned; documentation evaluation (transmissibility test) report.
 - [ ] Final traceability matrix complete
 - [ ] Transmissibility test done and its findings fed back into the documents
 - [ ] `edf.yaml` updated with the baseline and the inputs for the next cycle
+
+## Safety module
+
+If `safety_module.enabled` is true in `edf.yaml`, also apply `../edf-safety/SKILL.md` for this
+phase: safety summary (method §8) for the safety reviewer and the inspectors, operating and arming procedures in the manual, safety lessons learned.

@@ -34,7 +34,7 @@ scope:
     - telemetry to the pit
     - driver dashboard and pit dashboard
     - low-voltage power distribution for these systems
-  out_of_scope_safety_critical:
+  safety_critical_systems:        # outside the base framework; in scope only with the safety module (edf-safety)
     - name: "kill switches and brake light circuit"
       interface_note: "the electronics share the battery; the brake light must not be switched off by the master switches"
     - name: "any control acting on throttle, brakes or CVT"

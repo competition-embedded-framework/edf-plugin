@@ -20,6 +20,11 @@ Ask who the reviewer is. If the only candidates wrote the artifacts, the review 
 outside the subteam (another subsystem, the advisor). If nobody is available, record it as a
 **self-assessment**, list the criteria without evidence, and schedule an external review.
 
+**Safety artifacts** (when `safety_module.enabled` is true): add the checklist of
+`../edf-safety/references/method.md` §7. These reviews need the **named safety reviewer** — no
+self-assessment, no pending items on safety requirements, and no NC on an L2/L3 requirement
+accepted by DEC.
+
 ## Procedure
 
 1. Identify the phase and the artifact versions under review (read `edf.yaml`).

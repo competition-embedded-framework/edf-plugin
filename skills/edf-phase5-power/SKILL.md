@@ -77,3 +77,8 @@ regulatory REQs get the branch that implements them and the test or memo item th
 | Wire and connector list | Columns above | Matches the harness as built |
 | Calculation memo | Coordination, voltage drop, autonomy, premises | All branches coordinated; autonomy above the reference scenario with margin |
 | Harness verification record | Inspection, continuity, insulation, currents, voltages | No pending item affecting safety |
+
+## Safety module
+
+If `safety_module.enabled` is true in `edf.yaml`, also apply `../edf-safety/SKILL.md` for this
+phase: separate protected branch or source for safety loads, brown-out behaviour, interlock and switch wiring per the rules.

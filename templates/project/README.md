@@ -23,6 +23,7 @@ nonconformity has a permanent ID (REQ, FUN, MOD, INT, DEC, TST, NC, LL).
 | `records/` | all | DEC (decisions), NC (nonconformities), LL (lessons learned) |
 | `reviews/` | all | phase review records |
 | `trace/` | all | traceability matrix |
+| `safety/` | all | only with the safety module: hazard log, FMEA, safety summary |
 | `data/` | 3–6 | raw test data — never edited |
 | `_history/` | — | obsolete files, kept for the record |
 

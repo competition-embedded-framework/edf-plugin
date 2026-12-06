@@ -79,3 +79,8 @@ result; status (pass/fail); record and data file; associated NC.
 - [ ] NCs closed, or accepted by a recorded decision (DEC)
 - [ ] Traceability matrix complete (allocation, design item, verification, status)
 - [ ] Raw data files preserved and referenced from the records
+
+## Safety module
+
+If `safety_module.enabled` is true in `edf.yaml`, also apply `../edf-safety/SKILL.md` for this
+phase: every safety requirement verified by test, fault injection for every cause in the hazard log with time to safe state, L3 test to failure, no NC acceptance for L2/L3.

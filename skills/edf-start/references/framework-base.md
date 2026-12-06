@@ -10,11 +10,17 @@ The framework covers the **low-voltage electronic systems** of a competition veh
 instrumentation, data acquisition and logging, telemetry, interfaces with the driver/pilot/operator
 and with the support crew, and the power distribution that feeds them.
 
-**Out of scope**, needing their own standards and the category's rules: high-voltage traction
-systems, and **control functions that directly affect safety** (ISO 26262 territory). For a drone
-that means the flight controller; for a rocket, ignition and recovery deployment; for a robot, the
-motion controller and emergency stop. The framework can still document the *interfaces* with those
-systems — it does not design them.
+**Outside the base framework:** high-voltage traction systems, and **functions whose failure can
+hurt someone or destroy the vehicle** (ISO 26262 / IEC 61508 territory) — for a drone the flight
+controller and failsafes, for a rocket ignition, arming and recovery deployment, for a robot the
+motion controller and emergency stop, for a car the shutdown circuit and anything acting on brakes
+or throttle. With the base framework alone, document only the *interfaces* with those systems.
+
+**Optional safety module** (`edf-safety`): a team may bring safety-critical low-voltage systems into
+scope by enabling it in `edf.yaml`. It adds hazard analysis, integrity levels (L1–L3), safe states,
+independence, stricter verification and a mandatory independent safety reviewer to the same seven
+phases. It is an extension **not evaluated in the thesis**, not compliance with any safety standard,
+and the rulebook prevails. High-voltage traction stays outside in all cases.
 
 ## The central requirement: transmissibility
 

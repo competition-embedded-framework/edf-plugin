@@ -81,3 +81,8 @@ scores, rankings): you facilitate, compute and record — you do not decide for 
 
 No architecture decision is taken before the DPR is approved. On approval: DPR → v1.0, matrix →
 v0.1, update `edf.yaml`.
+
+## Safety module
+
+If `safety_module.enabled` is true in `edf.yaml`, also apply `../edf-safety/SKILL.md` for this
+phase: item definition, hazard identification and risk rating (method §1–§3), safety goals, safe states and safety requirements with `safety: L1|L2|L3`. Rule safety items are at least L2.

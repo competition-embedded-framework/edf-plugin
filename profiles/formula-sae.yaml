@@ -28,7 +28,7 @@ scope:
     - telemetry
     - steering-wheel display and pit software
     - low-voltage power distribution for these systems
-  out_of_scope_safety_critical:
+  safety_critical_systems:        # outside the base framework; in scope only with the safety module (edf-safety)
     - name: "HV tractive system, accumulator management, insulation monitoring"
       interface_note: "only LV signals and status read from it"
     - name: "shutdown circuit, brake system plausibility, throttle control"
