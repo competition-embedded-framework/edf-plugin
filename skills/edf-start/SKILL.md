@@ -137,8 +137,7 @@ If the `edf` MCP tools are available, **use them instead of counting or numberin
 `safety_level`, `safety_audit` and `render_report`. They find gaps; they never approve.
 
 **Without the MCP tools but with a shell** (Cowork, Claude Code and similar can run commands), run
-the same checks from the plugin's own code — it needs only Python and PyYAML, not the `mcp`
-package:
+the same checks from the plugin's own code — it needs only Python (PyYAML is bundled):
 
 ```
 PYTHONPATH=<plugin>/mcp-server/src python -m edf_mcp.cli report --root <team repo> --lang pt
@@ -148,7 +147,7 @@ PYTHONPATH=<plugin>/mcp-server/src python -m edf_mcp.cli next-id DEC --root <tea
 
 `<plugin>` is two levels above this skill's folder (`../../mcp-server/src` from here); if the
 path is not obvious, search for the folder that contains `edf_mcp/cli.py`. On Windows set the
-variable with `set PYTHONPATH=…` / `$env:PYTHONPATH=…`. If PyYAML is missing, `pip install pyyaml`.
+variable with `set PYTHONPATH=…` / `$env:PYTHONPATH=…`.
 Tell the user once that the MCP server is not connected (plugin → *Connectors*), then go on with
 the CLI. Count by hand only when no command can run.
 

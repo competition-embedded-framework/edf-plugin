@@ -62,8 +62,10 @@ work and the checks are done by hand.
 | ChatGPT in the browser | yes | no² | skill ZIPs |
 | Free plans (Claude, ChatGPT) or any chat that takes files | as knowledge files | no | [Project kit](project-kit/README.md) |
 
-¹ Needs Python ≥ 3.10 with `pip install "mcp>=1.2,<3" pyyaml` on each computer. Tested in Claude
-Code; in the other apps, check that the `edf` tools show up and use the manual setup below if not.
+¹ Needs only Python ≥ 3.10 on the machine where the app runs its tools — nothing to `pip install`
+(the server falls back to a built-in MCP transport and a bundled PyYAML). In the plugin, connect
+**edf** in the *Connectors* tab. Where the tools still do not show up, the skills run the same
+checks through the plugin's CLI.
 ² ChatGPT in the browser only connects to MCP servers hosted on the internet.
 
 **Claude Code**
@@ -145,4 +147,5 @@ Baja team: [baja-can-telemetry](https://github.com/competition-embedded-framewor
 Calebe Mignella Gutirrez ([CalebeMG](https://github.com/CalebeMG)) and Rodrigo Massao Tibana
 ([massaotibana](https://github.com/massaotibana)). Advisor: Prof. Dr. Renato Machado Monaro.
 
-[CC BY 4.0](LICENSE) — use and adapt for your team; credit the authors.
+[CC BY 4.0](LICENSE) — use and adapt for your team; credit the authors. Bundled third-party code:
+PyYAML (MIT), see [mcp-server/src/edf_mcp/_vendor](mcp-server/src/edf_mcp/_vendor/README.md).

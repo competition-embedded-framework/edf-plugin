@@ -41,15 +41,20 @@ and build folders are skipped.
 
 ## Install
 
-Needs Python ≥ 3.10. Works with the MCP Python SDK 1.x and 2.x (tested with 2.3.0).
+Needs only **Python ≥ 3.10** — no `pip install`:
 
-```bash
-pip install "mcp>=1.2,<3" pyyaml
-```
+- If the [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) is installed (1.x or
+  2.x, tested with 2.3.0), the server uses it.
+- If not, it serves the same tools with a small **built-in stdio transport** (JSON-RPC 2.0:
+  `initialize`, `tools/list`, `tools/call`, `ping`); `EDF_MCP_BUILTIN=1` forces it.
+- PyYAML is used when installed; otherwise the bundled pure-Python copy in
+  `src/edf_mcp/_vendor/yaml` (MIT license) is.
 
-**With the Claude Code plugin**, the server is registered by the plugin's `.mcp.json` (it runs
-`python -m edf_mcp.server` with the plugin's `mcp-server/src` on `PYTHONPATH`). Nothing else to do
-once the two packages above are installed.
+Optional: `pip install "mcp>=1.2,<3" pyyaml` to use the official SDK and the faster PyYAML.
+
+**With the plugin** (Claude Code, Claude desktop/Cowork), the server is registered by the plugin's
+`.mcp.json` (it runs `python -m edf_mcp.server` with the plugin's `mcp-server/src` on
+`PYTHONPATH`). Connect **edf** in the plugin's *Connectors* tab where the app asks for it.
 
 **Any other MCP client** (Claude Desktop, Cursor, VS Code, ChatGPT connectors that take stdio…):
 
@@ -87,8 +92,10 @@ block a merge that leaves a requirement without a test.
 cd mcp-server && python -m unittest discover -s tests -v
 ```
 
-`test_core.py` needs only PyYAML. `test_server_stdio.py` starts the server over stdio and calls the
-tools as a client would; it is skipped when `mcp` is not installed.
+`test_core.py` needs nothing beyond Python. `test_server_builtin.py` starts the server with a bare
+Python (`python -S`: no site-packages, so no `mcp` and no installed PyYAML) and talks raw JSON-RPC
+to it. `test_server_stdio.py` uses the official MCP client; it is skipped when `mcp` is not
+installed (run it with `EDF_MCP_BUILTIN=1` to check the built-in transport against that client).
 
 `tests/sample_project/` is a small project with planted gaps; it doubles as an example of the
 repository layout.

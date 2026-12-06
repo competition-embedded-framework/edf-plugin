@@ -62,7 +62,10 @@ computador. Sem ele as skills continuam funcionando e as verificações são fei
 | ChatGPT no navegador | sim | não² | ZIPs das skills |
 | Planos grátis (Claude, ChatGPT) ou qualquer chat que aceite arquivos | como arquivos de conhecimento | não | [kit de Projeto](project-kit/README.md#português) |
 
-¹ Precisa de Python 3.10 ou mais novo com `pip install "mcp>=1.2,<3" pyyaml` em cada computador.
+¹ Precisa só de Python 3.10 ou mais novo na máquina onde o app roda as ferramentas, sem nenhum
+`pip install` (o servidor tem um transporte MCP embutido e uma cópia do PyYAML). No plugin, conecte
+o **edf** na aba *Connectors*. Onde as ferramentas ainda não aparecerem, as skills fazem as mesmas
+verificações pela linha de comando do plugin.
 Testado no Claude Code; nos outros apps, confira se as ferramentas `edf` aparecem e, se não, use a
 configuração manual abaixo.
 ² O ChatGPT no navegador só se conecta a servidores MCP hospedados na internet.
@@ -152,4 +155,5 @@ Equipe Poli Baja: [baja-can-telemetry](https://github.com/competition-embedded-f
 Calebe Mignella Gutirrez ([CalebeMG](https://github.com/CalebeMG)) e Rodrigo Massao Tibana
 ([massaotibana](https://github.com/massaotibana)). Orientador: Prof. Dr. Renato Machado Monaro.
 
-[CC BY 4.0](LICENSE): use e adapte para a sua equipe, só dê o crédito aos autores.
+[CC BY 4.0](LICENSE): use e adapte para a sua equipe, só dê o crédito aos autores. Código
+de terceiros incluído: PyYAML (MIT), veja [mcp-server/src/edf_mcp/_vendor](mcp-server/src/edf_mcp/_vendor/README.md).

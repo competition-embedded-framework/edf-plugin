@@ -18,7 +18,10 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import yaml
+try:
+    import yaml
+except ImportError:  # bare Python: use the bundled pure-Python PyYAML
+    from ._vendor import yaml
 
 # --------------------------------------------------------------------------------------------
 # Identifiers

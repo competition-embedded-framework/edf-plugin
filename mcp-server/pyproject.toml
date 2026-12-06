@@ -1,12 +1,15 @@
 [project]
 name = "edf-mcp"
-version = "0.2.1"
+version = "0.3.0"
 description = "Deterministic checks of the Embedded Design Framework (traceability, transition criteria, IDs, coverage, safety) as an MCP server and a CLI"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "CC-BY-4.0" }
 authors = [{ name = "Calebe Mignella Gutirrez" }, { name = "Rodrigo Massao Tibana" }]
-dependencies = ["pyyaml>=6", "mcp>=1.2,<3"]
+dependencies = []                 # runs on a bare Python: built-in MCP transport + bundled PyYAML
+
+[project.optional-dependencies]
+sdk = ["mcp>=1.2,<3", "pyyaml>=6"]
 
 [project.scripts]
 edf-mcp = "edf_mcp.server:main"
@@ -18,3 +21,7 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"edf_mcp._vendor" = ["README.md"]
+"edf_mcp._vendor.yaml" = ["LICENSE"]

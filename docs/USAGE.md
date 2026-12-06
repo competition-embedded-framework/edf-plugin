@@ -117,6 +117,6 @@ always out of scope. The assistant never declares a system safe.
 | Symptom | What to do |
 |---|---|
 | The assistant ignores the framework | Say "using EDF" in the request, or check that the plugin is installed and enabled |
-| "I don't have the edf tools" / no report | The MCP server did not start: connect **edf** in the plugin's *Connectors* tab and check that Python has `mcp` and `pyyaml`. Meanwhile, where the assistant can run commands (Cowork, Claude Code) it uses the plugin's CLI for the checks and the report; elsewhere it counts by hand |
+| "I don't have the edf tools" / no report | The MCP server did not start: connect **edf** in the plugin's *Connectors* tab and check that Python ≥ 3.10 is installed (no packages needed). Meanwhile, where the assistant can run commands (Cowork, Claude Code) it uses the plugin's CLI for the checks and the report; elsewhere it counts by hand |
 | It reused a DEC or REQ number | Ask it to check with `next_id`, or tell it the highest existing number |
 | The chat got long and it "forgot" things | Ask for the state summary, save it in `edf.yaml` and start a new chat |
