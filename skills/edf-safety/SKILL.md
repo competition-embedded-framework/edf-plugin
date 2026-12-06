@@ -1,6 +1,6 @@
 ---
 name: edf-safety
-description: Optional safety module of the Embedded Design Framework, for safety-critical systems of a competition vehicle — flight controllers and failsafes, rocket recovery deployment and arming, ignition, emergency stops, shutdown circuits, brake or throttle related electronics. Use when a team enables the safety module, needs a hazard analysis (hazard log, FMEA), safety requirements with an integrity level, a safe state, independence or redundancy decisions, stricter verification, or a safety summary for an independent reviewer or the competition's inspectors.
+description: Optional safety module of the Embedded Design Framework, for the safety-critical systems of a student competition team — flight controllers and failsafes, rocket recovery deployment and arming, ignition, emergency stops, shutdown circuits, brake or throttle related electronics. Use when a team enables the safety module, needs a hazard analysis (hazard log, FMEA), safety requirements with an integrity level, a safe state, independence or redundancy decisions, stricter verification, or a safety summary for an independent reviewer or the competition's inspectors.
 ---
 
 # Safety module (optional extension)

@@ -6,7 +6,8 @@ condensed version the skills rely on.
 
 ## Scope
 
-The framework covers the **low-voltage electronic systems** of a competition vehicle:
+The framework covers the **low-voltage electronic systems** of what a student competition team
+builds to compete (a car, a drone, a rocket, a robot):
 instrumentation, data acquisition and logging, telemetry, interfaces with the driver/pilot/operator
 and with the support crew, and the power distribution that feeds them.
 

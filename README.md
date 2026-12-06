@@ -5,10 +5,10 @@
 Skills, artifact templates and competition profiles that let an AI assistant (Claude or any tool
 that reads Agent Skills) guide a student team through the
 [Embedded Design Framework](https://github.com/competition-embedded-framework/embedded-design-framework)
-for the low-voltage electronics of competition vehicles — **Baja SAE, Formula SAE / Formula
+for the low-voltage electronics of student competition teams — **Baja SAE, Formula SAE / Formula
 Student, drones, rockets, robots or any other category**.
 
-> **Status:** v0.7.1, draft. Built from Chapter 5 of the thesis (Poli-USP, 2026). The framework
+> **Status:** v0.7.2, draft. Built from Chapter 5 of the thesis (Poli-USP, 2026). The framework
 > documents will be final once the thesis is approved.
 
 **New here?** Install it (below, or with the

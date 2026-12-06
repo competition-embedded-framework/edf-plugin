@@ -5,10 +5,10 @@
 Skills, modelos de artefatos e perfis de competição que permitem a um assistente de IA (Claude ou
 qualquer ferramenta que leia Agent Skills) conduzir uma equipe universitária pelo
 [framework de projeto](https://github.com/competition-embedded-framework/embedded-design-framework)
-para a eletrônica de baixa tensão de veículos de competição: **Baja SAE, Fórmula SAE / Formula
+para a eletrônica de baixa tensão de equipes de competição: **Baja SAE, Fórmula SAE / Formula
 Student, drones, foguetes, robôs ou qualquer outra categoria**.
 
-> **Situação:** v0.7.1, rascunho. Construído a partir do Capítulo 5 do TCC (Poli-USP, 2026). Os
+> **Situação:** v0.7.2, rascunho. Construído a partir do Capítulo 5 do TCC (Poli-USP, 2026). Os
 > documentos do framework serão finais depois da aprovação do trabalho.
 
 **Chegou agora?** Instale (abaixo, ou pelo

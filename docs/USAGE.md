@@ -37,7 +37,7 @@ Then it asks one short round of questions:
 Then it sets up the repository:
 
 - `edf.yaml`: the project's state, the first file a new member reads
-- `edf/profile.yaml`: the category profile (Baja, Formula, drones, rockets or a new one)
+- `edf/profile.yaml`: the category profile (Baja SAE, Formula SAE, drones, rockets or a new one)
 - the seven phase folders, `records/`, `reviews/` and `trace/traceability.csv`
 - `DEC-001`: what was tailored to the team's size and deadline
 

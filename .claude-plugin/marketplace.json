@@ -7,8 +7,8 @@
     {
       "name": "edf",
       "source": "./",
-      "description": "Embedded Design Framework for competition vehicles: phase skills, artifact templates and competition profiles.",
-      "version": "0.7.1"
+      "description": "Embedded Design Framework for student competition teams: phase skills, artifact templates and competition profiles.",
+      "version": "0.7.2"
     }
   ]
 }

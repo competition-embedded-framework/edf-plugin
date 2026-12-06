@@ -6,7 +6,7 @@ What this system is, in two sentences: what it measures or does, and for whom.
 in [`phase7-documentation/onboarding.md`](phase7-documentation/onboarding.md) (once it exists):
 DPR → DAT → technical manual → traceability matrix.
 
-This project follows the **Embedded Design Framework** for competition vehicles: seven phases tied
+This project follows the **Embedded Design Framework** for student competition teams: seven phases tied
 by transition criteria and a traceability matrix. Every requirement, decision, test and
 nonconformity has a permanent ID (REQ, FUN, MOD, INT, DEC, TST, NC, LL).
 

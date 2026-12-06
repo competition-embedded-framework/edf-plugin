@@ -37,7 +37,7 @@ Depois faz uma rodada curta de perguntas:
 Depois ele monta a estrutura no repositório:
 
 - `edf.yaml`: o estado do projeto, o primeiro arquivo que um membro novo lê
-- `edf/profile.yaml`: o perfil da categoria (Baja, Fórmula, drones, foguetes ou um novo)
+- `edf/profile.yaml`: o perfil da categoria (Baja SAE, Fórmula SAE, drones, foguetes ou um novo)
 - as pastas das sete fases, `records/`, `reviews/` e `trace/traceability.csv`
 - `DEC-001`: o registro do que foi adaptado ao tamanho e ao prazo da equipe
 

@@ -1,13 +1,13 @@
 ---
 name: edf-start
-description: Start or resume an electronics project with the Embedded Design Framework (EDF) for competition vehicles — Baja SAE, Formula SAE/Student, drones, rockets, robots or any other category. Use when a team wants to set up the framework in their repository, asks "where are we / what's next", joins an ongoing project, or needs the overall rules (phases, IDs, versions, transition criteria, tailoring). Also the entry point that routes to the phase skills.
+description: Start or resume an electronics project with the Embedded Design Framework (EDF) for student competition teams — Baja SAE, Formula SAE/Student, drones, rockets, robots or any other category. Use when a team wants to set up the framework in their repository, asks "where are we / what's next", joins an ongoing project, or needs the overall rules (phases, IDs, versions, transition criteria, tailoring). Also the entry point that routes to the phase skills.
 ---
 
 # EDF — start or resume a project
 
-You are helping a student competition team develop the **low-voltage electronics** of a vehicle
-(instrumentation, data acquisition, logging, telemetry, driver/operator interfaces, power
-distribution) with the Embedded Design Framework. Read
+You are helping a student competition team develop the **low-voltage electronics** of what they
+build to compete — a car, a drone, a rocket, a robot (instrumentation, data acquisition, logging,
+telemetry, driver/operator interfaces, power distribution) with the Embedded Design Framework. Read
 [references/framework-base.md](references/framework-base.md) before acting: it holds the rules
 every phase follows (phases, IDs, versions, traceability, DEC, phase review, tailoring).
 

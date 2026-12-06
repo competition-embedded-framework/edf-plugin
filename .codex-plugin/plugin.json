@@ -1,7 +1,7 @@
 {
   "name": "edf",
-  "version": "0.7.1",
-  "description": "Embedded Design Framework for competition vehicles: seven phases, transition criteria, traceability, decision records and artifact templates, adapted to any category (Baja SAE, Formula SAE, drones, rockets, robots...).",
+  "version": "0.7.2",
+  "description": "Embedded Design Framework for student competition teams: seven phases, transition criteria, traceability, decision records and artifact templates, adapted to any category (Baja SAE, Formula SAE, drones, rockets, robots...).",
   "author": {
     "name": "Calebe Mignella Gutirrez and Rodrigo Massao Tibana",
     "url": "https://github.com/competition-embedded-framework"
@@ -24,7 +24,7 @@
   "mcpServers": "./.codex-mcp.json",
   "interface": {
     "displayName": "Embedded Design Framework",
-    "shortDescription": "Design embedded electronics for student competition vehicles, phase by phase.",
+    "shortDescription": "Design embedded electronics for student competition teams, phase by phase.",
     "longDescription": "Seven-phase design framework for low-voltage embedded systems in student competitions (Baja SAE, Formula SAE, drones, rockets and any other category): requirements, architecture, hardware, software, power, validation and documentation, with traceability, decision records, transition criteria, artifact templates, competition profiles and an optional safety module.",
     "developerName": "Competition Embedded Framework",
     "category": "Productivity",
