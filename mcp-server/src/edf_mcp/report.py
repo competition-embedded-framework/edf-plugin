@@ -70,10 +70,10 @@ CSS = """
 :root{--ink:#1d2433;--mut:#5b6474;--line:#d9dee7;--bg:#f6f8fb;--ok:#1f8a4c;--okb:#e3f4ea;
 --bad:#b42318;--badb:#fde8e6;--warn:#a15c00;--warnb:#fff1db;--info:#2457a6;--infob:#e5eefb;--na:#eef0f3}
 *{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-color:var(--ink);background:var(--bg)}main{max-width:1180px;margin:0 auto;padding:28px 24px 40px}
+color:var(--ink);background:var(--bg)}main{width:100%;margin:0;padding:clamp(14px,2.2vw,36px) clamp(12px,2.5vw,40px) 40px}
 h1{font-size:24px;margin:0}h2{font-size:17px;margin:28px 0 10px}.sub{color:var(--mut);margin-top:4px}
 .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
-.phases{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
 .ph{border-radius:10px;padding:10px;border:1px solid var(--line);background:#fff;min-height:84px}
 .ph b{display:block;font-size:12px;color:var(--mut)}.ph span{display:block;font-weight:600;margin:2px 0 6px}
 .ph.approved{background:var(--okb);border-color:#a8dcbc}.ph.in-progress,.ph.in-review,.ph.provisional{background:var(--warnb);border-color:#f3cf94}
@@ -81,17 +81,16 @@ h1{font-size:24px;margin:0}h2{font-size:17px;margin:28px 0 10px}.sub{color:var(-
 .chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
 .c-ok{background:var(--okb);color:var(--ok)}.c-bad{background:var(--badb);color:var(--bad)}
 .c-warn{background:var(--warnb);color:var(--warn)}.c-info{background:var(--infob);color:var(--info)}.c-na{background:var(--na);color:var(--mut)}
-.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.kpi .v{font-size:26px;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px}.kpi .v{font-size:26px;font-weight:700}
 .kpi .l{color:var(--mut);font-size:12px}.bar{height:8px;background:var(--na);border-radius:6px;margin-top:8px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--ok)}
 table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
 th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 th{background:#eef2f7;font-weight:600}td.ok{background:var(--okb)}td.gap{background:var(--badb)}td.na{background:#fafbfc;color:#9aa2ae}
 ul{margin:6px 0 0;padding-left:20px}.mut{color:var(--mut)}.foot{margin-top:28px;color:var(--mut);font-size:12px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:900px){.phases{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}.tw{width:100%;overflow-x:auto}.tw table.mx{min-width:960px}
 @page{size:A4 landscape;margin:12mm}
-@media print{body{background:#fff;font-size:11px}main{max-width:none;padding:0}.card,.ph,table{break-inside:avoid}
+@media print{body{background:#fff;font-size:11px}main{padding:0}.tw{overflow:visible}.tw table.mx{min-width:0}.card,.ph,table{break-inside:avoid}
 tr{break-inside:avoid}h2{break-after:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 """
 
@@ -220,7 +219,7 @@ def render_report(root, out: str | Path | None = None, lang: str = "en") -> dict
     if not proj.matrix_path:
         h.append(f'<p class="mut">{_e(L["no_matrix"])}</p>')
     else:
-        h.append(f'<p class="mut">{_e(L["legend"])}</p><table><tr>'
+        h.append(f'<p class="mut">{_e(L["legend"])}</p><table class="mx"><tr>'
                  + "".join(f"<th>{_e(c)}</th>" for c in L["cols"]) + "</tr>")
         for r in proj.matrix:
             rid = r["req_id"]
@@ -284,7 +283,8 @@ def render_report(root, out: str | Path | None = None, lang: str = "en") -> dict
     html = (f'<!DOCTYPE html><html lang="{"pt-BR" if L is LABELS["pt"] else "en"}"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{_e(L["title"])} — {_e(name)}</title><style>{CSS}</style></head><body><main>'
-            + "\n".join(h) + "</main></body></html>\n")
+            + "\n".join(h).replace("<table", '<div class="tw"><table').replace("</table>", "</table></div>")
+            + "</main></body></html>\n")
 
     path = Path(out) if out else proj.root / "reports" / "edf-status.html"
     if not path.is_absolute():

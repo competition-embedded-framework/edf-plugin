@@ -1,6 +1,6 @@
 [project]
 name = "edf-mcp"
-version = "0.3.0"
+version = "0.3.1"
 description = "Deterministic checks of the Embedded Design Framework (traceability, transition criteria, IDs, coverage, safety) as an MCP server and a CLI"
 readme = "README.md"
 requires-python = ">=3.10"
