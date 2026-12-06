@@ -57,6 +57,9 @@ Depois ele monta a estrutura no repositório:
 | "O que falta para fechar a fase?" | Roda as verificações e lista o que está faltando |
 | "Audita a rastreabilidade" | Lista, por identificador, os requisitos sem origem, projeto ou ensaio |
 | "Mostra a situação do projeto" | Gera o relatório visual (abaixo) |
+| "Já temos os requisitos numa planilha" (anexe o .xlsx ou .csv) | Mostra como vai importar (qual coluna vai para onde, o que fica de fora) e só grava na matriz depois que a equipe concorda |
+| "Me dá a matriz em Excel" | Gera `reports/traceability.xlsx` com as lacunas em vermelho |
+| "Algo não está funcionando" | Roda o diagnóstico (`doctor`) e explica o que falta |
 
 Quanto mais concreto o pedido (valores medidos, trecho do regulamento, foto do esquema), melhor o
 resultado. Quando um valor vier do regulamento ou de uma norma, mande o documento: o assistente não
@@ -83,6 +86,21 @@ críticos, NCs abertas, decisões), o que falta na fase atual e a matriz de rast
 lacuna em vermelho. Abre em qualquer navegador; **Ctrl+P → Salvar como PDF** gera o PDF para o
 orientador ou a reunião da equipe. O relatório é montado por código a partir dos arquivos, então
 mostra sempre a situação real.
+
+O relatório também mostra a **evolução**: cada geração guarda um ponto por dia em
+`reports/history.json` (requisitos, % verificados, lacunas, NCs). Faça commit desse arquivo para o
+gráfico crescer ao longo da temporada.
+
+**Planilhas.** A matriz oficial é o `trace/traceability.csv`. Se a equipe já tem os requisitos numa
+planilha (Excel, Google Sheets → *Arquivo → Fazer download → .xlsx*), o assistente importa, aceitando
+nomes de coluna em português ou inglês. Para mostrar a matriz a quem prefere Excel, ele exporta uma
+cópia com as lacunas em vermelho; mudanças feitas na cópia voltam pela importação.
+
+**Verificação automática no GitHub.** Copie
+[`templates/ci/edf-check.yml`](../templates/ci/edf-check.yml) para `.github/workflows/` do
+repositório da equipe. A cada push, a página da execução (aba *Actions*) mostra as lacunas e o
+critério da fase atual, e o relatório e a planilha ficam anexados para download. Não bloqueia nada,
+a menos que a equipe acrescente `--strict`.
 
 ## 5. Salve no GitHub
 
@@ -121,5 +139,6 @@ seguro.
 |---|---|
 | O assistente não usa o framework | Diga "usando o EDF" no pedido, ou confira se o plugin está instalado e ativo |
 | "Não tenho as ferramentas edf" / sem relatório | O servidor MCP não subiu: conecte o **edf** na aba *Connectors* do plugin e confira se há Python 3.10 ou mais novo (não precisa de pacotes). Enquanto isso, onde o assistente roda comandos (Cowork, Claude Code), ele usa a linha de comando do plugin para as verificações e o relatório; nos outros, conta à mão |
+| Algo não funciona e não sei por quê | Peça "roda o diagnóstico do EDF" e cole o resultado se for pedir ajuda: ele mostra o Python, se as ferramentas carregaram e onde está o `edf.yaml` |
 | Ele numerou um DEC ou REQ repetido | Peça para conferir com `next_id`, ou informe o maior número existente |
 | A conversa ficou longa e ele "esqueceu" coisas | Peça o resumo do estado, salve no `edf.yaml` e comece uma conversa nova |

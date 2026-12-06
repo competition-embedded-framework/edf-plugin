@@ -10,11 +10,12 @@ has print styles). It shows the state and the gaps; it never approves anything.
 from __future__ import annotations
 
 import datetime as _dt
+import json
 import re
 from html import escape
 from pathlib import Path
 
-from . import core
+from . import core, i18n
 
 # --------------------------------------------------------------------------------------------
 # Labels
@@ -41,6 +42,10 @@ LABELS = {
         "names": core.PHASE_NAMES,
         "critical_def": "critical = priority high/critical or safety level L1–L3",
         "legend": "Cell colours: green = filled, red = gap found by the audit, grey = not needed yet.",
+        "evolution": "Evolution", "date": "Date", "phase": "Phase", "gaps": "Traceability gaps",
+        "gate_open": "Gate items missing/failing",
+        "hist_one": "History starts with this report: the evolution appears once reports are generated on "
+                    "different days (reports/history.json keeps one point per day; commit it).",
     },
     "pt": {
         "title": "Situação do projeto EDF", "generated": "Gerado em", "current_phase": "Fase atual",
@@ -63,6 +68,10 @@ LABELS = {
                   4: "Software e IHM", 5: "Alimentação", 6: "Validação", 7: "Documentação técnica"},
         "critical_def": "crítico = prioridade alta/crítica ou nível de segurança L1–L3",
         "legend": "Cores: verde = preenchido, vermelho = lacuna apontada pela auditoria, cinza = ainda não exigido.",
+        "evolution": "Evolução", "date": "Data", "phase": "Fase", "gaps": "Lacunas de rastreabilidade",
+        "gate_open": "Itens do critério faltando/falhando",
+        "hist_one": "O histórico começa neste relatório: a evolução aparece quando houver relatórios gerados em "
+                    "dias diferentes (reports/history.json guarda um ponto por dia; faça commit dele).",
     },
 }
 
@@ -88,6 +97,9 @@ table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
 th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 th{background:#eef2f7;font-weight:600}td.ok{background:var(--okb)}td.gap{background:var(--badb)}td.na{background:#fafbfc;color:#9aa2ae}
 ul{margin:6px 0 0;padding-left:20px}.mut{color:var(--mut)}.foot{margin-top:28px;color:var(--mut);font-size:12px}
+.hist{display:block;width:100%;height:auto;max-height:260px}.lg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-bottom:6px}
+.lg i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.ht td:first-child{white-space:nowrap}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}.tw{width:100%;overflow-x:auto}.tw table.mx{min-width:960px}
 @page{size:A4 landscape;margin:12mm}
 @media print{body{background:#fff;font-size:11px}main{padding:0}.tw{overflow:visible}.tw table.mx{min-width:0}.card,.ph,table{break-inside:avoid}
@@ -137,11 +149,97 @@ def _record_kind(status: str) -> str:
     return "na"
 
 
+SERIES = (("verified_pct", "#2457a6"), ("critical_verified_pct", "#c2410c"))
+
+
+def _update_history(path: Path, point: dict) -> list:
+    """One point per day (the latest report of the day wins), oldest first."""
+    try:
+        hist = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+        if not isinstance(hist, list):
+            hist = []
+    except (ValueError, OSError):
+        hist = []
+    def valid(p):
+        try:
+            return isinstance(p, dict) and bool(_dt.date.fromisoformat(str(p.get("date"))))
+        except ValueError:
+            return False
+    hist = [p for p in hist if valid(p) and p.get("date") != point["date"]] + [point]
+    hist.sort(key=lambda p: str(p.get("date")))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(hist, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    return hist
+
+
+def _history_svg(hist: list, L: dict) -> str:
+    """Static line chart of the two coverage percentages (0-100 %, one axis). Hover shows <title>."""
+    W, H, l, r, t, b = 720, 220, 40, 150, 12, 28
+    days = [_dt.date.fromisoformat(p["date"]) for p in hist]
+    span = max((days[-1] - days[0]).days, 1)
+    x = lambda d: l + (W - l - r) * (d - days[0]).days / span          # noqa: E731
+    y = lambda v: t + (H - t - b) * (1 - (v or 0) / 100)                 # noqa: E731
+    g = [f'<svg class="hist" viewBox="0 0 {W} {H}" role="img" aria-label="{_e(L["evolution"])}">']
+    for v in (0, 50, 100):
+        g.append(f'<line x1="{l}" x2="{W - r}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="#d9dee7" stroke-width="1"/>'
+                 f'<text x="{l - 6}" y="{y(v) + 4:.1f}" text-anchor="end" font-size="11" fill="#5b6474">{v}%</text>')
+    for d, anchor in ((days[0], "start"), (days[-1], "end")):
+        g.append(f'<text x="{x(d):.1f}" y="{H - 8}" text-anchor="{anchor}" font-size="11" fill="#5b6474">{d.isoformat()}</text>')
+    labels = {"verified_pct": L["verified"], "critical_verified_pct": L["critical_verified"]}
+    last_y = []
+    for key, colour in SERIES:
+        pts = [(x(d), y(p.get(key)), p) for d, p in zip(days, hist) if p.get(key) is not None]
+        if not pts:
+            continue
+        g.append(f'<polyline fill="none" stroke="{colour}" stroke-width="2" stroke-linejoin="round" '
+                 f'points="{" ".join(f"{px:.1f},{py:.1f}" for px, py, _ in pts)}"/>')
+        for px, py, p in pts:
+            g.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="4" fill="{colour}" stroke="#fff" stroke-width="2">'
+                     f'<title>{_e(p["date"])} · {_e(labels[key])}: {p.get(key)}%</title></circle>')
+        ly = pts[-1][1]
+        while any(abs(ly - o) < 14 for o in last_y):                     # keep end labels apart
+            ly += 14
+        last_y.append(ly)
+        g.append(f'<text x="{W - r + 10}" y="{ly + 4:.1f}" font-size="12" fill="#1d2433">'
+                 f'{_e(labels[key])}: {pts[-1][2].get(key)}%</text>')
+    g.append("</svg>")
+    return "".join(g)
+
+
+def _history_section(hist: list, L: dict) -> str:
+    h = [f'<h2>{_e(L["evolution"])}</h2><div class="card">']
+    if len(hist) < 2:
+        h.append(f'<span class="mut">{_e(L["hist_one"])}</span></div>')
+        return "".join(h)
+    h.append('<div class="lg">' + "".join(
+        f'<span><i style="background:{c}"></i>{_e(L["verified"] if k == "verified_pct" else L["critical_verified"])}</span>'
+        for k, c in SERIES) + "</div>" + _history_svg(hist, L) + "</div>")
+    cols = [L["date"], L["phase"], L["requirements"], L["verified"], L["critical_verified"], L["gaps"],
+            L["open_ncs"], L["gate_open"]]
+    pct = lambda v: "—" if v is None else f"{v}%"                       # noqa: E731
+    h.append('<table class="ht"><tr>' + "".join(f"<th>{_e(c)}</th>" for c in cols) + "</tr>" + "".join(
+        f'<tr><td>{_e(p.get("date"))}</td><td>{_e(p.get("phase"))}</td><td>{_e(p.get("requirements"))}</td>'
+        f'<td>{pct(p.get("verified_pct"))}</td><td>{pct(p.get("critical_verified_pct"))}</td>'
+        f'<td>{_e(p.get("gaps"))}</td><td>{_e(p.get("open_ncs"))}</td><td>{_e(p.get("gate_open"))}</td></tr>'
+        for p in reversed(hist[-12:])) + "</table>")
+    return "".join(h)
+
+
+def _finding_list(findings: list, lang: str) -> str:
+    items = []
+    for f in findings:
+        title, why = i18n.finding(f["check"], f["why"], lang)
+        ids = i18n.detail(", ".join(map(str, f["ids"])), lang)
+        items.append(f'<li><b>{_e(title)}</b> ({f["count"]}){": " + _e(ids) if ids else ""}'
+                     f'<div class="mut">{_e(why)}</div></li>')
+    return "<ul>" + "".join(items) + "</ul>"
+
+
 # --------------------------------------------------------------------------------------------
 # Report
 # --------------------------------------------------------------------------------------------
 
-def render_report(root, out: str | Path | None = None, lang: str = "en") -> dict:
+def render_report(root, out: str | Path | None = None, lang: str = "en", history: bool = True) -> dict:
     L = LABELS.get((lang or "en").lower()[:2], LABELS["en"])
     proj = core.load_project(root)
     status = core.project_status(root)
@@ -205,13 +303,20 @@ def render_report(root, out: str | Path | None = None, lang: str = "en") -> dict
              + kpi(L["decisions"], len(decs))
              + f'</div><div class="mut" style="margin-top:6px">{_e(L["critical_def"])}</div>')
 
+    # evolution (one point per day in reports/history.json)
+    point = {"date": today, "phase": cur, "requirements": cov["requirements"], "verified_pct": vp,
+             "critical_verified_pct": cp, "gaps": sum(f["count"] for f in audit.get("findings", [])),
+             "open_ncs": len(open_ncs), "gate_open": gate["counts"]["missing"] + gate["counts"]["fail"]}
+    hist = _update_history(proj.root / "reports" / "history.json", point) if history else [point]
+    h.append(_history_section(hist, L))
+
     # gate of the current phase
     h.append(f'<h2>{_e(L["gate"])} {cur} — {_e(L["names"][cur])}</h2><table><tr><th style="width:55%">'
              f'{_e(L["criterion"])}</th><th>{_e(L["cols"][-1])}</th><th>{_e(L["detail"])}</th></tr>')
     for it in gate["items"]:
         kind = {"ok": "ok", "missing": "bad", "fail": "bad", "manual": "info", "info": "na"}[it["result"]]
-        h.append(f'<tr><td>{_e(it["criterion"])}</td><td>{_chip(L["res"][it["result"]], kind)}</td>'
-                 f'<td class="mut">{_e(it["detail"])}</td></tr>')
+        h.append(f'<tr><td>{_e(i18n.tr(it["criterion"], lang))}</td><td>{_chip(L["res"][it["result"]], kind)}</td>'
+                 f'<td class="mut">{_e(i18n.detail(it["detail"], lang))}</td></tr>')
     h.append("</table>")
 
     # matrix
@@ -246,9 +351,7 @@ def render_report(root, out: str | Path | None = None, lang: str = "en") -> dict
     # findings
     h.append(f'<h2>{_e(L["findings"])}</h2><div class="card">')
     if audit.get("findings"):
-        h.append("<ul>" + "".join(
-            f'<li><b>{_e(f["check"])}</b> ({f["count"]}): {_e(", ".join(map(str, f["ids"])))}'
-            f'<div class="mut">{_e(f["why"])}</div></li>' for f in audit["findings"]) + "</ul>")
+        h.append(_finding_list(audit["findings"], lang))
     else:
         h.append(f'<span class="mut">{_e(L["clean"])}</span>')
     h.append("</div>")
@@ -274,10 +377,8 @@ def render_report(root, out: str | Path | None = None, lang: str = "en") -> dict
         h.append(f'<h2>{_e(L["safety"])}</h2><div class="card"><b>{_e(L["hazards"])}:</b> '
                  + " ".join(_chip(f"{k}: {lv.get(k, 0)}", kinds[k]) for k in ("QM", "L1", "L2", "L3")))
         if safety.get("findings"):
-            h.append("<ul>" + "".join(
-                f'<li><b>{_e(f["check"])}</b> ({f["count"]}): {_e(", ".join(map(str, f["ids"])))}'
-                f'<div class="mut">{_e(f["why"])}</div></li>' for f in safety["findings"]) + "</ul>")
-        h.append(f'<div class="mut" style="margin-top:8px">{_e(safety.get("note", ""))}</div></div>')
+            h.append(_finding_list(safety["findings"], lang))
+        h.append(f'<div class="mut" style="margin-top:8px">{_e(i18n.tr(safety.get("note", ""), lang))}</div></div>')
 
     h.append(f'<p class="foot">{_e(L["foot"])}</p>')
     html = (f'<!DOCTYPE html><html lang="{"pt-BR" if L is LABELS["pt"] else "en"}"><head><meta charset="utf-8">'
@@ -296,6 +397,7 @@ def render_report(root, out: str | Path | None = None, lang: str = "en") -> dict
     except ValueError:
         shown = str(path)
     return {"path": shown, "bytes": len(html.encode("utf-8")), "current_phase": cur,
+            "history_points": len(hist),
             "summary": {"requirements": cov["requirements"], "verified_pct": vp,
                         "critical_verified_pct": cp, "open_ncs": open_ncs, "decs": len(decs),
                         "gate_counts": gate["counts"], "traceability_gaps": len(audit.get("findings", []))},

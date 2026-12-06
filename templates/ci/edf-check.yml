@@ -1,0 +1,53 @@
+# EDF check — copy to .github/workflows/edf-check.yml in the team's repository.
+#
+# On every push and pull request it runs the deterministic checks of the Embedded Design
+# Framework (traceability audit, current phase's transition criterion, safety audit) and shows a
+# summary on the run page. The HTML report and the Excel copy of the matrix are attached to the
+# run as an artifact. Nothing to install: the checks need only Python.
+#
+# By default it never fails the build (gaps are normal while a phase is in progress). To make
+# gaps block merges, add --strict to the "Run the checks" step.
+# Language of the summary: change --lang pt to --lang en.
+
+name: EDF check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  edf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the EDF checks
+        uses: actions/checkout@v4
+        with:
+          repository: competition-embedded-framework/edf-plugin
+          ref: v0.7.0            # pin a release; update when the plugin is updated
+          path: .edf-plugin
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run the checks
+        env:
+          PYTHONPATH: .edf-plugin/mcp-server/src
+          EDF_PLUGIN_ROOT: .edf-plugin
+        run: python -m edf_mcp.cli ci --root . --lang pt
+
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: edf-report
+          path: |
+            reports/edf-status.html
+            reports/traceability.xlsx
+          if-no-files-found: ignore

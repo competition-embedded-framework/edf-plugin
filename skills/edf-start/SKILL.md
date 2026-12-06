@@ -134,7 +134,26 @@ Then:
 If the `edf` MCP tools are available, **use them instead of counting or numbering by hand**:
 `project_status` (step 1), `next_id` before creating any REQ/FUN/MOD/INT/DEC/TST/NC/LL/HAZ,
 `create_record` for DEC/NC/LL/TST files, `trace_audit`, `check_transition`, `coverage`,
-`safety_level`, `safety_audit` and `render_report`. They find gaps; they never approve.
+`safety_level`, `safety_audit`, `render_report`, `import_matrix`, `export_matrix` and `doctor`.
+They find gaps; they never approve.
+
+- **Something does not work** (a tool fails, no tools show up, the wrong project is read): run
+  `doctor` (or `edf_mcp.cli doctor`) first and show the user its `problems` and `hints` in plain
+  words — it says which Python runs, whether the bundled PyYAML loaded, where the templates are and
+  where `edf.yaml` is. Ask the user to paste it when they report a problem.
+- **The team already has a requirement list in a spreadsheet** (Excel, Google Sheets, CSV): ask
+  for the file (in Google Sheets: *File → Download → .xlsx*) and run `import_matrix` **without**
+  `apply` first. Show the preview: which column went where, columns ignored, new requirements,
+  ones already in the matrix, IDs out of the REQ-nnn pattern. Only after the team agrees, call it
+  again with `apply=True` (and `renumber=True` / `overwrite=True` only if they chose so). Then run
+  `trace_audit` and review the imported titles against the four writing rules with them.
+- **Someone wants the matrix in Excel** (advisor, judges, a member who prefers spreadsheets):
+  `export_matrix` writes `reports/traceability.xlsx` with gaps in red. It is a copy; changes made
+  there come back through `import_matrix`, never by editing both.
+- **Automatic checks on GitHub**: if the team keeps the project on GitHub, offer the workflow in
+  `templates/ci/edf-check.yml` (copy to `.github/workflows/edf-check.yml`). On every push it shows
+  the gaps and the current phase's criterion on the run page and attaches the report. It does not
+  block anything unless the team adds `--strict`.
 
 **Without the MCP tools but with a shell** (Cowork, Claude Code and similar can run commands), run
 the same checks from the plugin's own code — it needs only Python (PyYAML is bundled):
@@ -143,6 +162,9 @@ the same checks from the plugin's own code — it needs only Python (PyYAML is b
 PYTHONPATH=<plugin>/mcp-server/src python -m edf_mcp.cli report --root <team repo> --lang pt
 PYTHONPATH=<plugin>/mcp-server/src python -m edf_mcp.cli gate|audit|coverage|safety|status --root <team repo>
 PYTHONPATH=<plugin>/mcp-server/src python -m edf_mcp.cli next-id DEC --root <team repo>
+PYTHONPATH=<plugin>/mcp-server/src python -m edf_mcp.cli doctor --root <team repo>
+PYTHONPATH=<plugin>/mcp-server/src python -m edf_mcp.cli import requisitos.xlsx --root <team repo>   # preview; --apply writes
+PYTHONPATH=<plugin>/mcp-server/src python -m edf_mcp.cli export --root <team repo> --lang pt
 ```
 
 `<plugin>` is two levels above this skill's folder (`../../mcp-server/src` from here); if the
@@ -163,8 +185,10 @@ People follow a project better when they can see it. Do this without being asked
   document, so they render where the team reads them.
 - **The status report** — when the user asks for the status, at the end of a work session and at
   every phase review, run `render_report` (or, without the MCP tools, `edf_mcp.cli report` as in §3) (`lang` = the user's language, `pt` or `en`). It writes
-  `reports/edf-status.html`: phase timeline, indicators, the current phase's criterion, the
-  colour-coded traceability matrix, records and safety. Tell the user the path, that it opens in any
+  `reports/edf-status.html`: phase timeline, indicators, their evolution over time, the current
+  phase's criterion, the colour-coded traceability matrix, records and safety. Each run also adds
+  one point per day to `reports/history.json`; tell the team to keep it in the repository (commit
+  it) so the evolution chart grows. Tell the user the path, that it opens in any
   browser and that Ctrl+P → *Save as PDF* gives a PDF. Where the app can show HTML files or
   artifacts, open it for them. The report is built by code from the files: never write a status
   report by hand when the tool exists, and never present it as an approval.

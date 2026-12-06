@@ -38,8 +38,8 @@ values. Estimates are marked preliminary with a revision condition.
 | `skills/edf-phase-review` | Transition criterion review and traceability audit |
 | `skills/edf-profile` | Create or adapt a profile for any category |
 | `skills/edf-safety` | Optional safety module for safety-critical systems |
-| `templates/` | Project skeleton, phase documents, records (DEC, NC, LL, TST), review record, traceability matrix, safety (hazard log, FMEA, safety summary) |
-| `mcp-server/` | [MCP server and CLI](mcp-server/README.md) with deterministic checks: traceability audit, transition criterion, next free ID, coverage, safety audit — and a **visual status report** (HTML, printable to PDF) |
+| `templates/` | Project skeleton, a [GitHub Actions workflow](templates/ci/edf-check.yml) for automatic checks on every push, phase documents, records (DEC, NC, LL, TST), review record, traceability matrix, safety (hazard log, FMEA, safety summary) |
+| `mcp-server/` | [MCP server and CLI](mcp-server/README.md) with deterministic checks: traceability audit, transition criterion, next free ID, coverage, safety audit, a **visual status report** with its evolution over time (HTML, printable to PDF), spreadsheet import/export (Excel, Google Sheets) and a self-check (`doctor`) |
 | `profiles/` | Examples: [Baja SAE](profiles/baja-sae.yaml), [Formula SAE](profiles/formula-sae.yaml), [drones](profiles/drone-uav.yaml), [rocketry](profiles/rocketry.yaml), and the [template](profiles/_template.yaml) for anything else |
 | `.claude-plugin/`, `plugin.json`, `.agents/plugins/` | Manifests and marketplaces for Claude and for OpenAI (Codex, ChatGPT), over the same files |
 | `scripts/build_skill_zips.py` | Builds one standalone ZIP per skill for upload (claude.ai, ChatGPT) |
@@ -132,7 +132,8 @@ High-voltage traction is outside in every case.
 1. ~~Skills, templates, profiles~~ (v0.1) and ~~safety module~~ (v0.2)
 2. ~~**MCP server** with deterministic checks~~ (v0.3) — also usable as a CLI in CI
    and ~~OpenAI manifests + standalone skill ZIPs~~ (v0.4) and ~~Project kit~~ (v0.4.1)
-   and ~~visual status report + visual summaries in the chat~~ (v0.5)
+   and ~~visual status report + visual summaries in the chat~~ (v0.5) and ~~report history,
+   spreadsheet import/export, GitHub Actions workflow, self-check~~ (v0.7)
 3. **Optional knowledge search** over the team's own material (rulebooks, datasheets, past cycles)
    as an MCP tool
 4. Validation with a team of another category

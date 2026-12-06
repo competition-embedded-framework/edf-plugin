@@ -20,7 +20,7 @@ PLUGIN = HERE.parents[1]
 SAMPLE = HERE / "sample_project"
 
 EXPECTED_TOOLS = {"project_status", "trace_audit", "check_transition", "coverage", "next_id",
-                  "create_record", "safety_level", "safety_audit", "render_report", "list_templates",
+                  "create_record", "safety_level", "safety_audit", "render_report", "import_matrix", "export_matrix", "doctor", "list_templates",
                   "get_template", "list_profiles", "get_profile"}
 
 

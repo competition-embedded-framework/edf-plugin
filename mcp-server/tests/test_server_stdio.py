@@ -26,7 +26,8 @@ except ImportError:
 
 EXPECTED_TOOLS = {"project_status", "trace_audit", "check_transition", "coverage", "next_id",
                   "create_record", "safety_level", "safety_audit", "list_templates", "get_template",
-                  "list_profiles", "get_profile", "render_report"}
+                  "list_profiles", "get_profile", "render_report", "import_matrix", "export_matrix",
+                  "doctor"}
 
 
 def payload(result):

@@ -20,9 +20,10 @@ import json
 import os
 import sys
 import typing
+import zipfile
 from pathlib import Path
 
-from . import __version__, core, report
+from . import __version__, core, doctor as _doctor, report, sheets
 
 PLUGIN_ROOT = Path(os.environ.get("EDF_PLUGIN_ROOT") or Path(__file__).resolve().parents[3])
 TEMPLATES = PLUGIN_ROOT / "templates"
@@ -98,10 +99,32 @@ def safety_audit(project_root: str = "") -> dict:
 
 def render_report(project_root: str = "", lang: str = "en", out: str = "") -> dict:
     """Visual status report: writes one self-contained HTML file (default reports/edf-status.html)
-    with the phase timeline, coverage indicators, the current phase's transition criterion, the
-    colour-coded traceability matrix, records and safety summary. lang: 'en' or 'pt'. Built by code
-    from the repository files; Ctrl+P in a browser saves it as PDF. Never approves anything."""
+    with the phase timeline, coverage indicators, their evolution over time (one point per day kept
+    in reports/history.json), the current phase's transition criterion, the colour-coded
+    traceability matrix, records and safety summary. lang: 'en' or 'pt'. Built by code from the
+    repository files; Ctrl+P in a browser saves it as PDF. Never approves anything."""
     return report.render_report(_root(project_root), out or None, lang)
+
+
+def doctor(project_root: str = "") -> dict:
+    """Environment self-check: Python, MCP transport, bundled PyYAML, plugin templates and profiles,
+    where edf.yaml is. Use it first when something does not work, and show its result to the user."""
+    return _doctor.doctor(_root(project_root), PLUGIN_ROOT)
+
+
+def import_matrix(source: str, project_root: str = "", sheet: str = "", apply: bool = False,
+                  overwrite: bool = False, renumber: bool = False) -> dict:
+    """Bring a team's requirement spreadsheet (.xlsx or .csv, column names in English or Portuguese)
+    into trace/traceability.csv. Default is a PREVIEW (column mapping, new/existing/invalid rows):
+    show it to the team and call again with apply=True only after they agree. Never changes an
+    existing requirement unless overwrite=True; renumber=True gives REQ IDs to rows with other IDs."""
+    return sheets.import_matrix(_root(project_root), source, sheet, apply, overwrite, renumber)
+
+
+def export_matrix(project_root: str = "", lang: str = "en", out: str = "") -> dict:
+    """Write the traceability matrix as an Excel file (default reports/traceability.xlsx) with the
+    audit's gaps in red and a second sheet listing them. A copy for sharing; the CSV stays the source."""
+    return sheets.export_matrix(_root(project_root), out or None, lang)
 
 
 def list_templates() -> list:
@@ -131,8 +154,8 @@ def get_profile(profile_id: str) -> str:
 
 
 TOOLS = [project_status, trace_audit, check_transition, coverage, next_id, create_record,
-         safety_level, safety_audit, render_report, list_templates, get_template, list_profiles,
-         get_profile]
+         safety_level, safety_audit, render_report, import_matrix, export_matrix, doctor,
+         list_templates, get_template, list_profiles, get_profile]
 
 
 # --------------------------------------------------------------------------------------------
@@ -197,7 +220,7 @@ def call_tool(name: str, arguments: dict) -> dict:
         return {"content": [{"type": "text", "text": f"Unknown tool {name}"}], "isError": True}
     try:
         value = fn(**(arguments or {}))
-    except (EdfToolError, FileNotFoundError, FileExistsError, ValueError, TypeError, KeyError) as e:
+    except (EdfToolError, OSError, ValueError, TypeError, KeyError, zipfile.BadZipFile) as e:
         return {"content": [{"type": "text", "text": str(e)}], "isError": True}
     text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False, indent=2)
     result = {"content": [{"type": "text", "text": text}], "isError": False}

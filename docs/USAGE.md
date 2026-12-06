@@ -57,6 +57,9 @@ Then it sets up the repository:
 | "What is missing to close the phase?" | Runs the checks and lists the gaps |
 | "Audit the traceability" | Lists, by ID, requirements without origin, design item or test |
 | "Show me the project status" | Generates the visual report (below) |
+| "We already have the requirements in a spreadsheet" (attach the .xlsx or .csv) | Shows how it will import it (which column goes where, what is left out) and writes the matrix only after the team agrees |
+| "Give me the matrix in Excel" | Writes `reports/traceability.xlsx` with gaps in red |
+| "Something is not working" | Runs the self-check (`doctor`) and explains what is missing |
 
 The more concrete the request (measured values, the rulebook item, a photo of the schematic), the
 better the result. When a value comes from a rulebook or a standard, give it the document: the
@@ -82,6 +85,20 @@ When you ask for the status, at the end of a session and at every phase review, 
 open NCs, decisions), what the current phase still needs, and the traceability matrix with every
 gap in red. It opens in any browser; **Ctrl+P → Save as PDF** gives a PDF for the advisor or the
 team meeting. The report is built by code from your files, so it always shows the real state.
+
+The report also shows the **evolution**: each run keeps one point per day in
+`reports/history.json` (requirements, % verified, gaps, NCs). Commit that file so the chart grows
+over the season.
+
+**Spreadsheets.** The official matrix is `trace/traceability.csv`. If the team already keeps its
+requirements in a spreadsheet (Excel, Google Sheets → *File → Download → .xlsx*), the assistant
+imports it, taking column names in English or Portuguese. To show the matrix to someone who prefers
+Excel, it exports a copy with gaps in red; changes made in the copy come back through the import.
+
+**Automatic checks on GitHub.** Copy [`templates/ci/edf-check.yml`](../templates/ci/edf-check.yml)
+to the team repository's `.github/workflows/`. On every push the run page (*Actions* tab) shows the
+gaps and the current phase's criterion, with the report and the spreadsheet attached. It blocks
+nothing unless the team adds `--strict`.
 
 ## 5. Save to GitHub
 
@@ -118,5 +135,6 @@ always out of scope. The assistant never declares a system safe.
 |---|---|
 | The assistant ignores the framework | Say "using EDF" in the request, or check that the plugin is installed and enabled |
 | "I don't have the edf tools" / no report | The MCP server did not start: connect **edf** in the plugin's *Connectors* tab and check that Python ≥ 3.10 is installed (no packages needed). Meanwhile, where the assistant can run commands (Cowork, Claude Code) it uses the plugin's CLI for the checks and the report; elsewhere it counts by hand |
+| Something fails and you don't know why | Ask "run the EDF self-check" and paste the result when asking for help: it shows the Python, whether the tools loaded and where `edf.yaml` is |
 | It reused a DEC or REQ number | Ask it to check with `next_id`, or tell it the highest existing number |
 | The chat got long and it "forgot" things | Ask for the state summary, save it in `edf.yaml` and start a new chat |

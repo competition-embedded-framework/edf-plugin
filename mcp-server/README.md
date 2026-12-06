@@ -22,7 +22,10 @@ approved by a person of the team, safety by the safety reviewer named in `edf.ya
 | `safety_audit` | Hazard log gaps, safety requirements without test or hazard, levels below the table |
 | `list_templates`, `get_template` | The plugin's artifact templates |
 | `list_profiles`, `get_profile` | The competition profiles (open list) |
-| `render_report` | Visual status report: one self-contained HTML (`reports/edf-status.html`) with phase timeline, indicators, the current phase's criterion, the colour-coded traceability matrix, records and safety; `lang` `en` or `pt`; Ctrl+P in a browser saves it as PDF |
+| `render_report` | Visual status report: one self-contained HTML (`reports/edf-status.html`) with phase timeline, indicators and their evolution (one point per day in `reports/history.json`), the current phase's criterion, the colour-coded traceability matrix, records and safety; `lang` `en` or `pt`; Ctrl+P in a browser saves it as PDF |
+| `import_matrix` | Bring a requirement spreadsheet (`.xlsx`/`.csv`, column names in English or Portuguese, `;` or `,`, UTF-8 or Windows encoding) into `trace/traceability.csv`. Preview by default; `apply`, `overwrite`, `renumber` |
+| `export_matrix` | The matrix as `reports/traceability.xlsx`, gaps in red, plus a sheet listing the gaps |
+| `doctor` | Environment self-check: Python, transport, PyYAML, templates/profiles found, where `edf.yaml` is |
 
 "Critical" = `priority` high/critical in the matrix, or `safety_level` L1–L3.
 
@@ -80,11 +83,18 @@ The same checks without any AI:
 ```bash
 PYTHONPATH=mcp-server/src python -m edf_mcp.cli gate --root path/to/team-repo
 python -m edf_mcp.cli audit | coverage | safety | status | next-id REQ [--parent REQ-012]
-python -m edf_mcp.cli report --lang pt          # writes reports/edf-status.html
+python -m edf_mcp.cli report --lang pt          # writes reports/edf-status.html (+ history point)
+python -m edf_mcp.cli import reqs.xlsx [--apply] # spreadsheet -> matrix (preview unless --apply)
+python -m edf_mcp.cli export --lang pt          # writes reports/traceability.xlsx
+python -m edf_mcp.cli doctor                    # what runs, what is missing
+python -m edf_mcp.cli ci --lang pt [--strict]   # Markdown summary for CI + report + xlsx
 ```
 
-`audit`, `gate` and `safety` exit with code 1 when they find problems, so a GitHub Actions job can
-block a merge that leaves a requirement without a test.
+`audit`, `gate` and `safety` exit with code 1 when they find problems. For GitHub, the ready
+workflow is [`templates/ci/edf-check.yml`](../templates/ci/edf-check.yml): copy it to the team's
+`.github/workflows/`. It runs `ci`, writes the summary to the run page and attaches the report and
+the Excel copy; it fails the job only with `--strict`. The report and summary are translated with
+`lang` (`src/edf_mcp/i18n.py`; a test checks that every criterion has a translation).
 
 ## Tests
 
