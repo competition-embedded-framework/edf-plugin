@@ -6,6 +6,7 @@
     python -m edf_mcp.cli coverage    [--root DIR]
     python -m edf_mcp.cli safety      [--root DIR]
     python -m edf_mcp.cli next-id REQ [--parent REQ-012] [--root DIR]
+    python -m edf_mcp.cli report      [--root DIR] [--lang pt] [--out FILE]
 
 Exit code 1 when `audit`, `gate` or `safety` find problems, so it can fail a CI job.
 """
@@ -16,19 +17,21 @@ import argparse
 import json
 import sys
 
-from . import core
+from . import core, report
 
 
 def main(argv=None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(prog="edf-check", description="EDF deterministic checks")
-    ap.add_argument("command", choices=["status", "audit", "gate", "coverage", "safety", "next-id"])
+    ap.add_argument("command", choices=["status", "audit", "gate", "coverage", "safety", "next-id", "report"])
     ap.add_argument("prefix", nargs="?")
     ap.add_argument("--root", default=".")
     ap.add_argument("--phase", type=int)
     ap.add_argument("--parent")
     ap.add_argument("--json", action="store_true", help="raw JSON output")
+    ap.add_argument("--lang", default="en", help="report language: en or pt")
+    ap.add_argument("--out", help="report file (default reports/edf-status.html)")
     a = ap.parse_args(argv)
 
     if a.command == "status":
@@ -44,6 +47,8 @@ def main(argv=None) -> int:
     elif a.command == "safety":
         out = core.safety_audit(a.root)
         bad = out.get("enabled", False) and not out.get("clean", False)
+    elif a.command == "report":
+        out, bad = report.render_report(a.root, a.out, a.lang), False
     else:
         if not a.prefix:
             ap.error("next-id needs a prefix, e.g. REQ")

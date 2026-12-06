@@ -19,7 +19,7 @@ except ImportError:  # mcp 1.x
     from mcp.server.fastmcp import FastMCP
     from mcp.server.fastmcp.exceptions import ToolError
 
-from . import core
+from . import core, report
 
 PLUGIN_ROOT = Path(os.environ.get("EDF_PLUGIN_ROOT") or Path(__file__).resolve().parents[3])
 TEMPLATES = PLUGIN_ROOT / "templates"
@@ -94,6 +94,15 @@ def safety_audit(project_root: str = "") -> dict:
     """Safety module: hazard log gaps (rating, goal, safe state, requirements, tests), safety
     requirements without test or hazard, levels below the table, missing safety reviewer."""
     return core.safety_audit(_root(project_root))
+
+
+@mcp.tool()
+def render_report(project_root: str = "", lang: str = "en", out: str = "") -> dict:
+    """Visual status report: writes one self-contained HTML file (default reports/edf-status.html)
+    with the phase timeline, coverage indicators, the current phase's transition criterion, the
+    colour-coded traceability matrix, records and safety summary. lang: 'en' or 'pt'. Built by code
+    from the repository files; Ctrl+P in a browser saves it as PDF. Never approves anything."""
+    return report.render_report(_root(project_root), out or None, lang)
 
 
 @mcp.tool()

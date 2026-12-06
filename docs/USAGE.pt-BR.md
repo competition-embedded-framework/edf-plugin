@@ -56,6 +56,7 @@ Depois ele monta a estrutura no repositório:
 | "Planeja os ensaios de validação" | Monta o DVP&R da Fase 6 a partir dos requisitos |
 | "O que falta para fechar a fase?" | Roda as verificações e lista o que está faltando |
 | "Audita a rastreabilidade" | Lista, por identificador, os requisitos sem origem, projeto ou ensaio |
+| "Mostra a situação do projeto" | Gera o relatório visual (abaixo) |
 
 Quanto mais concreto o pedido (valores medidos, trecho do regulamento, foto do esquema), melhor o
 resultado. Quando um valor vier do regulamento ou de uma norma, mande o documento: o assistente não
@@ -70,6 +71,18 @@ O assistente confere os critérios de transição e prepara o registro de revis�
 (outro membro, o orientador); se não der, os próprios autores revisam e o registro diz
 *autorrevisão*. O resultado é um de três: aprovada, aprovada com pendências, não aprovada.
 O plugin aponta o que falta; ele nunca aprova.
+
+## Vendo o projeto
+
+Depois de cada etapa, o assistente termina com um resumo visual curto no chat (as sete fases como
+✅ 🔶 ⬜, o que mudou) e desenha diagramas, como o da arquitetura, na própria conversa.
+
+Quando você pede a situação, no fim de cada sessão e em toda revisão de fase, ele também gera o
+**`reports/edf-status.html`**: linha do tempo das fases, indicadores (requisitos verificados,
+críticos, NCs abertas, decisões), o que falta na fase atual e a matriz de rastreabilidade com cada
+lacuna em vermelho. Abre em qualquer navegador; **Ctrl+P → Salvar como PDF** gera o PDF para o
+orientador ou a reunião da equipe. O relatório é montado por código a partir dos arquivos, então
+mostra sempre a situação real.
 
 ## 5. Salve no GitHub
 

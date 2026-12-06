@@ -118,10 +118,32 @@ Then:
 If the `edf` MCP tools are available, **use them instead of counting or numbering by hand**:
 `project_status` (step 1), `next_id` before creating any REQ/FUN/MOD/INT/DEC/TST/NC/LL/HAZ,
 `create_record` for DEC/NC/LL/TST files, `trace_audit`, `check_transition`, `coverage`,
-`safety_level` and `safety_audit`. They find gaps; they never approve. Without the server, the same
-checks run as `python -m edf_mcp.cli …` (see the plugin's `mcp-server/README.md`), or by hand.
+`safety_level`, `safety_audit` and `render_report`. They find gaps; they never approve. Without the
+server, the same checks run as `python -m edf_mcp.cli …` (see the plugin's `mcp-server/README.md`),
+or by hand.
 
-## 4. Keeping `edf.yaml` honest
+## 4. Showing progress visually
+
+People follow a project better when they can see it. Do this without being asked:
+
+- **In the chat, after each meaningful step** (a document drafted, a DEC recorded, a phase
+  checked), end with a compact view: one line with the seven phases
+  (`✅ 1 · ✅ 2 · 🔶 3 · ⬜ 4 · ⬜ 5 · ⬜ 6 · ⬜ 7`, `➖` for a phase out of scope), then a short table of
+  what changed (file, IDs created, gaps left). Keep it short; the files hold the detail.
+- **Diagrams** (context, architecture, power, data flow) as Mermaid blocks in the chat and in the
+  document, so they render where the team reads them.
+- **The status report** — when the user asks for the status, at the end of a work session and at
+  every phase review, run `render_report` (`lang` = the user's language, `pt` or `en`). It writes
+  `reports/edf-status.html`: phase timeline, indicators, the current phase's criterion, the
+  colour-coded traceability matrix, records and safety. Tell the user the path, that it opens in any
+  browser and that Ctrl+P → *Save as PDF* gives a PDF. Where the app can show HTML files or
+  artifacts, open it for them. The report is built by code from the files: never write a status
+  report by hand when the tool exists, and never present it as an approval.
+- **Without the MCP server**, write the same summary in the chat with the fixed layout: phase line,
+  indicators (requirements, % verified, % critical verified, open NCs, DECs), the current phase's
+  criterion as a table with ok / missing / fail / people decide, and the requirements with gaps.
+
+## 5. Keeping `edf.yaml` honest
 
 Update `edf.yaml` at every event: a phase review, an approved DEC, a new NC, a baseline. It is the
 first file a new member reads, so it must say the truth about the project's state — including

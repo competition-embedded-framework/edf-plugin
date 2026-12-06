@@ -56,6 +56,7 @@ Then it sets up the repository:
 | "Plan the validation tests" | Builds the Phase 6 DVP&R from the requirements |
 | "What is missing to close the phase?" | Runs the checks and lists the gaps |
 | "Audit the traceability" | Lists, by ID, requirements without origin, design item or test |
+| "Show me the project status" | Generates the visual report (below) |
 
 The more concrete the request (measured values, the rulebook item, a photo of the schematic), the
 better the result. When a value comes from a rulebook or a standard, give it the document: the
@@ -70,6 +71,17 @@ phase is approved by a person of the team** — preferably someone who did not w
 (another member, the advisor); if that is not practical, the authors review it themselves and the
 record says *self-review*. The result is one of three: approved, approved with open items, not approved. The plugin
 points out what is missing; it never approves.
+
+## Seeing the project
+
+After each step the assistant ends with a short visual summary in the chat (the seven phases as
+✅ 🔶 ⬜, what changed) and draws diagrams such as the architecture right in the conversation.
+
+When you ask for the status, at the end of a session and at every phase review, it also generates
+**`reports/edf-status.html`**: phase timeline, indicators (requirements verified, critical ones,
+open NCs, decisions), what the current phase still needs, and the traceability matrix with every
+gap in red. It opens in any browser; **Ctrl+P → Save as PDF** gives a PDF for the advisor or the
+team meeting. The report is built by code from your files, so it always shows the real state.
 
 ## 5. Save to GitHub
 

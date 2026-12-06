@@ -1,6 +1,6 @@
 """Deterministic checks of the Embedded Design Framework over a team's repository.
 
-Pure Python + PyYAML. No network, no writes except `create_record`. Every function takes the root
+Pure Python + PyYAML. No network, no writes except `create_record` (and `report.render_report`). Every function takes the root
 of the team's repository (the folder that holds `edf.yaml`) and returns plain dicts/lists, so the
 same results can be served over MCP, printed by a CLI or asserted in tests.
 

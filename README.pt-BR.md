@@ -8,7 +8,7 @@ qualquer ferramenta que leia Agent Skills) conduzir uma equipe universitária pe
 para a eletrônica de baixa tensão de veículos de competição: **Baja SAE, Fórmula SAE / Formula
 Student, drones, foguetes, robôs ou qualquer outra categoria**.
 
-> **Situação:** v0.4, rascunho. Construído a partir do Capítulo 5 do TCC (Poli-USP, 2026). Os
+> **Situação:** v0.5, rascunho. Construído a partir do Capítulo 5 do TCC (Poli-USP, 2026). Os
 > documentos do framework serão finais depois da aprovação do trabalho.
 
 **Chegou agora?** Instale (abaixo) e leia o [guia de uso para a equipe](docs/USAGE.pt-BR.md).
@@ -39,7 +39,7 @@ valor medido. Estimativas ficam marcadas como preliminares, com condição de re
 | `skills/edf-profile` | Cria ou adapta o perfil de qualquer categoria |
 | `skills/edf-safety` | Módulo de segurança opcional, para sistemas críticos |
 | `templates/` | Estrutura do projeto, documentos das fases, registros (DEC, NC, LL, TST), ata de revisão, matriz de rastreabilidade e segurança (lista de perigos, FMEA, resumo de segurança) |
-| `mcp-server/` | [Servidor MCP e linha de comando](mcp-server/README.md) com verificações determinísticas: auditoria da rastreabilidade, critério de transição, próximo identificador livre, cobertura, auditoria de segurança |
+| `mcp-server/` | [Servidor MCP e linha de comando](mcp-server/README.md) com verificações determinísticas: auditoria da rastreabilidade, critério de transição, próximo identificador livre, cobertura, auditoria de segurança, e um **relatório visual** (HTML, que pode ser impresso em PDF) |
 | `profiles/` | Exemplos: [Baja SAE](profiles/baja-sae.yaml), [Fórmula SAE](profiles/formula-sae.yaml), [drones](profiles/drone-uav.yaml), [foguetemodelismo](profiles/rocketry.yaml) e o [modelo](profiles/_template.yaml) para qualquer outra |
 | `.claude-plugin/`, `plugin.json`, `.agents/plugins/` | Manifestos e marketplaces para o Claude e para a OpenAI (Codex, ChatGPT), sobre os mesmos arquivos |
 | `scripts/build_skill_zips.py` | Gera um ZIP independente por skill, para envio (claude.ai, ChatGPT) |
@@ -137,7 +137,7 @@ A tração de alta tensão fica fora em qualquer caso.
 
 1. ~~Skills, modelos e perfis~~ (v0.1) e ~~módulo de segurança~~ (v0.2)
 2. ~~**Servidor MCP** com verificações determinísticas~~ (v0.3), que também roda pela linha de
-   comando, em integração contínua, e ~~manifestos da OpenAI + ZIPs das skills~~ (v0.4) e ~~kit de Projeto~~ (v0.4.1)
+   comando, em integração contínua, e ~~manifestos da OpenAI + ZIPs das skills~~ (v0.4) e ~~kit de Projeto~~ (v0.4.1), e ~~relatório visual + resumos visuais no chat~~ (v0.5)
 3. **Busca opcional no material da própria equipe** (regulamentos, folhas de dados, ciclos
    anteriores) como ferramenta do MCP
 4. Validação com uma equipe de outra categoria

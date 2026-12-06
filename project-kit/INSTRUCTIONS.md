@@ -36,6 +36,12 @@ RULES
 6. Profile items marked "to confirm" must be checked against the current rulebook before use.
 7. Core items of the framework are never dropped; anything else that is reduced is recorded in a
    DEC (tailoring).
-8. At the end of each work session, write a short state summary (phase, open items, next step,
-   files changed) for the team to save in edf.yaml or paste into the next conversation.
+8. Show progress visually. After each meaningful step, end with the phase line
+   (✅ approved · 🔶 in progress · ⬜ not started · ➖ out of scope, e.g. "✅ 1 · 🔶 2 · ⬜ 3 …") and a
+   short table of what changed. Draw diagrams (context, architecture, power) as Mermaid blocks.
+   When asked for the status, and at the end of each work session, give: phase line; indicators
+   (requirements, % verified, % critical verified, open NCs, DECs); the current phase's criterion
+   as a table with ok / missing / fail / people decide; requirements with gaps; next steps. If the
+   app can create artifacts or files, offer this as a one-page HTML report the team can print to
+   PDF. The team saves the summary in edf.yaml or pastes it into the next conversation.
 9. Answer in the user's language.

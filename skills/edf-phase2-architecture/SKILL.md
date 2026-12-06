@@ -26,6 +26,8 @@ Principle: **work from the interfaces inwards** — systems usually fail at the 
    energy, signals or information with: vehicle power, existing sensors/actuators/ECUs, driver,
    crew, receiving station, and **equipment imposed by the organisers** (e.g. official data
    loggers, transponders, kill switches) — those become mandatory external interfaces.
+   Draw it as a **Mermaid diagram** in the DAT and show it in the chat, so the team checks it at a
+   glance; do the same for the physical architecture and the power block diagram.
 3. **Functional architecture.** Functions say *what*, not *how*. Typical starting set for data
    acquisition: acquire signals, convert and process, log on board, transmit to crew, show to
    driver, keep common time base, distribute energy. Connect them by data and energy flows. Allocate

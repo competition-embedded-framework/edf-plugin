@@ -8,7 +8,7 @@ that reads Agent Skills) guide a student team through the
 for the low-voltage electronics of competition vehicles — **Baja SAE, Formula SAE / Formula
 Student, drones, rockets, robots or any other category**.
 
-> **Status:** v0.4, draft. Built from Chapter 5 of the thesis (Poli-USP, 2026). The framework
+> **Status:** v0.5, draft. Built from Chapter 5 of the thesis (Poli-USP, 2026). The framework
 > documents will be final once the thesis is approved.
 
 **New here?** Install it (below), then read the [team usage guide](docs/USAGE.md).
@@ -39,7 +39,7 @@ values. Estimates are marked preliminary with a revision condition.
 | `skills/edf-profile` | Create or adapt a profile for any category |
 | `skills/edf-safety` | Optional safety module for safety-critical systems |
 | `templates/` | Project skeleton, phase documents, records (DEC, NC, LL, TST), review record, traceability matrix, safety (hazard log, FMEA, safety summary) |
-| `mcp-server/` | [MCP server and CLI](mcp-server/README.md) with deterministic checks: traceability audit, transition criterion, next free ID, coverage, safety audit |
+| `mcp-server/` | [MCP server and CLI](mcp-server/README.md) with deterministic checks: traceability audit, transition criterion, next free ID, coverage, safety audit — and a **visual status report** (HTML, printable to PDF) |
 | `profiles/` | Examples: [Baja SAE](profiles/baja-sae.yaml), [Formula SAE](profiles/formula-sae.yaml), [drones](profiles/drone-uav.yaml), [rocketry](profiles/rocketry.yaml), and the [template](profiles/_template.yaml) for anything else |
 | `.claude-plugin/`, `plugin.json`, `.agents/plugins/` | Manifests and marketplaces for Claude and for OpenAI (Codex, ChatGPT), over the same files |
 | `scripts/build_skill_zips.py` | Builds one standalone ZIP per skill for upload (claude.ai, ChatGPT) |
@@ -130,6 +130,7 @@ High-voltage traction is outside in every case.
 1. ~~Skills, templates, profiles~~ (v0.1) and ~~safety module~~ (v0.2)
 2. ~~**MCP server** with deterministic checks~~ (v0.3) — also usable as a CLI in CI
    and ~~OpenAI manifests + standalone skill ZIPs~~ (v0.4) and ~~Project kit~~ (v0.4.1)
+   and ~~visual status report + visual summaries in the chat~~ (v0.5)
 3. **Optional knowledge search** over the team's own material (rulebooks, datasheets, past cycles)
    as an MCP tool
 4. Validation with a team of another category

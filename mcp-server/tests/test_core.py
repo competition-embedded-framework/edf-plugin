@@ -12,7 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "src"))
 
-from edf_mcp import core  # noqa: E402
+from edf_mcp import core, report  # noqa: E402
 
 SAMPLE = HERE / "sample_project"
 TEMPLATES = HERE.parents[1] / "templates"
@@ -156,6 +156,37 @@ class StatusCoverageRecords(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             with self.assertRaises(FileNotFoundError):
                 core.load_project(d)
+
+
+class Report(unittest.TestCase):
+    def test_report_written_with_state_and_gaps(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "p"
+            shutil.copytree(SAMPLE, root)
+            r = report.render_report(root, lang="pt")
+            html = (root / r["path"]).read_text(encoding="utf-8")
+            self.assertEqual(r["path"], "reports/edf-status.html")
+            self.assertEqual(r["current_phase"], 3)
+            self.assertIn("Matriz de rastreabilidade", html)
+            self.assertIn("REQ-003.1", html)
+            self.assertIn('<td class="gap">', html)          # gaps highlighted
+            self.assertIn("NC-001", html)
+            self.assertIn("@media print", html)             # Ctrl+P → PDF
+            self.assertNotIn("<script", html)               # static, self-contained
+            self.assertNotIn("http", html.split("<style>")[1].split("</style>")[0])
+
+    def test_escaping_and_out_of_scope_phase(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "p"
+            shutil.copytree(SAMPLE, root)
+            cfg = (root / "edf.yaml").read_text(encoding="utf-8")
+            cfg = cfg.replace('name: "Sample telemetry"', 'name: "<b>x</b> & y"')
+            cfg = cfg.replace("4-software-hmi:      {status: not-started}", "4-software-hmi:      {status: out-of-scope}")
+            (root / "edf.yaml").write_text(cfg, encoding="utf-8")
+            html = (root / report.render_report(root, out="r.html")["path"]).read_text(encoding="utf-8")
+            self.assertIn("&lt;b&gt;x&lt;/b&gt; &amp; y", html)
+            self.assertIn('class="ph out"', html)
+            self.assertIn("out of scope", html)
 
 
 if __name__ == "__main__":

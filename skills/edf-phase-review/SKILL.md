@@ -47,6 +47,10 @@ safety requirements, and no NC on an L2/L3 requirement accepted by DEC.
    **each with owner and deadline**, and an empty result field for the reviewer to fill.
 7. After the reviewer's decision: bump the approved documents to v1.0 (or next minor), update
    `edf.yaml`, and turn provisional DECs from this phase into approved or superseded.
+8. **Status report:** run `render_report` (in the user's language) and cite
+   `reports/edf-status.html` in the review record, so the reviewer and the team see the phase
+   timeline, indicators and matrix at a glance (Ctrl+P saves it as PDF). Without the tool, end the
+   review with the visual summary described in `edf-start` §4.
 
 ## With the MCP tools
 

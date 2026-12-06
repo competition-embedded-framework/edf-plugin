@@ -22,6 +22,7 @@ approved by a person of the team, safety by the safety reviewer named in `edf.ya
 | `safety_audit` | Hazard log gaps, safety requirements without test or hazard, levels below the table |
 | `list_templates`, `get_template` | The plugin's artifact templates |
 | `list_profiles`, `get_profile` | The competition profiles (open list) |
+| `render_report` | Visual status report: one self-contained HTML (`reports/edf-status.html`) with phase timeline, indicators, the current phase's criterion, the colour-coded traceability matrix, records and safety; `lang` `en` or `pt`; Ctrl+P in a browser saves it as PDF |
 
 "Critical" = `priority` high/critical in the matrix, or `safety_level` L1–L3.
 
@@ -74,6 +75,7 @@ The same checks without any AI:
 ```bash
 PYTHONPATH=mcp-server/src python -m edf_mcp.cli gate --root path/to/team-repo
 python -m edf_mcp.cli audit | coverage | safety | status | next-id REQ [--parent REQ-012]
+python -m edf_mcp.cli report --lang pt          # writes reports/edf-status.html
 ```
 
 `audit`, `gate` and `safety` exit with code 1 when they find problems, so a GitHub Actions job can
