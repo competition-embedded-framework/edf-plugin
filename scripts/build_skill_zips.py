@@ -8,6 +8,7 @@ under assets/ and the paths in its Markdown files are rewritten to match:
     <skill>/SKILL.md, references/...      (from skills/<skill>/)
     <skill>/assets/templates/...          (copy of templates/)
     <skill>/assets/profiles/...           (copy of profiles/)
+    <skill>/assets/references/...         (other skills' reference files, e.g. framework-base.md)
 
 The skill folder sits at the top of the ZIP, as the upload requires.
 
@@ -29,6 +30,10 @@ SHARED = ("templates", "profiles")
 REWRITES = [
     (re.compile(r"(?:\.\./)+(templates|profiles)/"), r"assets/\1/"),
     (re.compile(r"`(templates)/"), r"`assets/\1/"),
+    # another skill's reference file -> the copy under assets/references/
+    (re.compile(r"\.\./[\w-]+/references/"), "assets/references/"),
+    # another skill's SKILL.md -> its name (it is uploaded as a separate skill)
+    (re.compile(r"\.\./([\w-]+)/SKILL\.md"), r"\1"),
 ]
 
 
@@ -50,6 +55,9 @@ def build(skill: Path, out: Path) -> Path:
                 z.writestr(arc, rewrite(f.read_text(encoding="utf-8")))
             else:
                 z.write(f, arc)
+        for ref in sorted((ROOT / "skills").glob("*/references/*.md")):
+            if ref.parent.parent != skill:
+                z.writestr(f"{name}/assets/references/{ref.name}", rewrite(ref.read_text(encoding="utf-8")))
         for folder in SHARED:
             for f in sorted((ROOT / folder).rglob("*")):
                 if f.is_file():

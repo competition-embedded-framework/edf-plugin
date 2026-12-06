@@ -41,6 +41,7 @@ values. Estimates are marked preliminary with a revision condition.
 | `profiles/` | Examples: [Baja SAE](profiles/baja-sae.yaml), [Formula SAE](profiles/formula-sae.yaml), [drones](profiles/drone-uav.yaml), [rocketry](profiles/rocketry.yaml), and the [template](profiles/_template.yaml) for anything else |
 | `.claude-plugin/`, `plugin.json`, `.agents/plugins/` | Manifests and marketplaces for Claude and for OpenAI (Codex, ChatGPT), over the same files |
 | `scripts/build_skill_zips.py` | Builds one standalone ZIP per skill for upload (claude.ai, ChatGPT) |
+| `project-kit/`, `scripts/build_project_kit.py` | Project kit: instructions + knowledge files for chats without skills (free plans) |
 
 ## Install
 
@@ -57,7 +58,7 @@ work and the checks are done by hand.
 | OpenAI Codex | yes | yes¹ | marketplace (below) |
 | ChatGPT desktop app | yes | yes¹ | Plugins directory |
 | ChatGPT in the browser | yes | no² | skill ZIPs |
-| Any assistant, no skills support | as context | no | give it the `SKILL.md` files |
+| Free plans (Claude, ChatGPT) or any chat that takes files | as knowledge files | no | [Project kit](project-kit/README.md) |
 
 ¹ Needs Python ≥ 3.10 with `pip install "mcp>=1.2,<3" pyyaml` on each computer. Tested in Claude
 Code; in the other apps, check that the `edf` tools show up and use the manual setup below if not.
@@ -90,6 +91,10 @@ per skill, and upload each one (claude.ai: *Customize → Skills → + → Uploa
 plan with code execution on). Each ZIP carries its own copy of the templates and profiles under
 `assets/`. Start with `edf-start`; build them yourself with `python scripts/build_skill_zips.py`.
 
+**Free plan or any other chat** — the [Project kit](project-kit/README.md): instructions to paste
+plus four knowledge files (framework, phases, safety and profiles, templates), in
+`edf-project-kit.zip` on the same release. Build it with `python scripts/build_project_kit.py`.
+
 **MCP server set up by hand** (any client that runs local MCP servers) — see
 [mcp-server/README.md](mcp-server/README.md). For Codex, in `~/.codex/config.toml`:
 
@@ -121,7 +126,7 @@ High-voltage traction is outside in every case.
 
 1. ~~Skills, templates, profiles~~ (v0.1) and ~~safety module~~ (v0.2)
 2. ~~**MCP server** with deterministic checks~~ (v0.3) — also usable as a CLI in CI
-   and ~~OpenAI manifests + standalone skill ZIPs~~ (v0.4)
+   and ~~OpenAI manifests + standalone skill ZIPs~~ (v0.4) and ~~Project kit~~ (v0.4.1)
 3. **Optional knowledge search** over the team's own material (rulebooks, datasheets, past cycles)
    as an MCP tool
 4. Validation with a team of another category

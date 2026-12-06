@@ -41,6 +41,7 @@ valor medido. Estimativas ficam marcadas como preliminares, com condição de re
 | `profiles/` | Exemplos: [Baja SAE](profiles/baja-sae.yaml), [Fórmula SAE](profiles/formula-sae.yaml), [drones](profiles/drone-uav.yaml), [foguetemodelismo](profiles/rocketry.yaml) e o [modelo](profiles/_template.yaml) para qualquer outra |
 | `.claude-plugin/`, `plugin.json`, `.agents/plugins/` | Manifestos e marketplaces para o Claude e para a OpenAI (Codex, ChatGPT), sobre os mesmos arquivos |
 | `scripts/build_skill_zips.py` | Gera um ZIP independente por skill, para envio (claude.ai, ChatGPT) |
+| `project-kit/`, `scripts/build_project_kit.py` | Kit de Projeto: instruções + arquivos de conhecimento para chats sem skills (planos grátis) |
 
 ## Instalação
 
@@ -57,7 +58,7 @@ computador. Sem ele as skills continuam funcionando e as verificações são fei
 | OpenAI Codex | sim | sim¹ | marketplace (abaixo) |
 | App desktop do ChatGPT | sim | sim¹ | diretório de Plugins |
 | ChatGPT no navegador | sim | não² | ZIPs das skills |
-| Qualquer assistente sem suporte a skills | como contexto | não | passar os arquivos `SKILL.md` |
+| Planos grátis (Claude, ChatGPT) ou qualquer chat que aceite arquivos | como arquivos de conhecimento | não | [kit de Projeto](project-kit/README.md#português) |
 
 ¹ Precisa de Python 3.10 ou mais novo com `pip install "mcp>=1.2,<3" pyyaml` em cada computador.
 Testado no Claude Code; nos outros apps, confira se as ferramentas `edf` aparecem e, se não, use a
@@ -92,6 +93,11 @@ por skill, e envie um por um (claude.ai: *Customize → Skills → + → Upload 
 pago com execução de código ligada). Cada ZIP leva a própria cópia dos modelos e perfis em
 `assets/`. Comece pelo `edf-start`; para gerar os ZIPs você mesmo, `python
 scripts/build_skill_zips.py`.
+
+**Plano grátis ou qualquer outro chat**: o [kit de Projeto](project-kit/README.md#português), com
+instruções para colar e quatro arquivos de conhecimento (framework, fases, segurança e perfis,
+modelos), no `edf-project-kit.zip` da mesma release. Para gerá-lo, `python
+scripts/build_project_kit.py`.
 
 **Servidor MCP configurado à mão** (qualquer cliente que rode servidores MCP locais): veja
 [mcp-server/README.md](mcp-server/README.md). No Codex, em `~/.codex/config.toml`:
@@ -128,7 +134,7 @@ A tração de alta tensão fica fora em qualquer caso.
 
 1. ~~Skills, modelos e perfis~~ (v0.1) e ~~módulo de segurança~~ (v0.2)
 2. ~~**Servidor MCP** com verificações determinísticas~~ (v0.3), que também roda pela linha de
-   comando, em integração contínua, e ~~manifestos da OpenAI + ZIPs das skills~~ (v0.4)
+   comando, em integração contínua, e ~~manifestos da OpenAI + ZIPs das skills~~ (v0.4) e ~~kit de Projeto~~ (v0.4.1)
 3. **Busca opcional no material da própria equipe** (regulamentos, folhas de dados, ciclos
    anteriores) como ferramenta do MCP
 4. Validação com uma equipe de outra categoria
