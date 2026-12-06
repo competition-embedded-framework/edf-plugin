@@ -22,9 +22,12 @@ pedir e salve no repositório o que ele devolver.
 
 > *"Quero começar o projeto de eletrônica do nosso Baja usando o EDF."*
 
-O assistente faz uma rodada curta de perguntas:
+Se você não conhece o framework, o assistente primeiro explica em poucas linhas (para que serve,
+as sete fases, os arquivos que ele cria, quem aprova) e pergunta se você quer mais detalhes.
+Depois faz uma rodada curta de perguntas:
 
-1. Categoria, competição e versão do regulamento
+1. Categoria, competição e **o regulamento em vigor** (envie o PDF: o assistente lê o documento de
+   vocês em vez de citar itens de memória)
 2. O objetivo do sistema em uma frase (por exemplo, "aquisição de dados e telemetria do carro")
 3. Quantas pessoas trabalham na eletrônica, até quando, e quem de fora pode revisar
 4. O que existe de ciclos anteriores (documentos, placas, código, dados, lições)

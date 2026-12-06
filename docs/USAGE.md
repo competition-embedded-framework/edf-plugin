@@ -22,9 +22,12 @@ it asks for and save what it returns in the repository.
 
 > *"Let's start our Baja electronics project with EDF."*
 
-The assistant asks one short round of questions:
+If you are new to the framework, the assistant first explains it in a few lines (what it is for,
+the seven phases, the files it creates, who approves) and asks whether you want more detail.
+Then it asks one short round of questions:
 
-1. Category, competition and rulebook version
+1. Category, competition and **the rulebook in force** (attach the PDF: the assistant reads your
+   document instead of quoting rule items from memory)
 2. The system's purpose in one sentence (e.g. "data acquisition and telemetry for the car")
 3. How many people work on electronics, until when, and who outside can review
 4. What exists from previous cycles (documents, boards, code, data, lessons)

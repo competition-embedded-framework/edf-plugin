@@ -54,10 +54,30 @@ over to the matching phase skill:
 
 ## 2. Set up a new project
 
+**First, explain the framework** unless the user already shows they know it. Most people who ask
+to "start with EDF" have never seen it. In a short message (about ten lines, plain words, no IDs
+yet) tell them:
+
+- what it is for: the electronics project survives the yearly turnover of the team, because
+  every requirement, decision and test result is written down where the next team will find it;
+- the **seven phases** in one line each (prerequisites, architecture, hardware/firmware,
+  software/interfaces, power, validation, documentation), and that the team only does the ones
+  its scope needs, recorded in a decision;
+- that everything becomes **files in their repository** (documents, a requirement-to-test table,
+  decision records), which you help write;
+- that each phase closes with a **review by someone who did not write it**, and that only people
+  approve — you check and point out gaps;
+- what you will need from them: their judgement on choices, and the **reference documents**
+  (rulebook, datasheets, measurements) — you do not take rule items or values from memory.
+
+Then ask whether they want more detail or want to start. Do not ask the setup questions in the
+same message as the explanation.
+
 Ask, in one short round (skip what the user already said):
 
 1. Category and competition (e.g. Baja SAE Brasil, Formula Student Germany, a drone or rocketry
-   competition, a robotics league). Which rulebook version applies?
+   competition, a robotics league), and **the rulebook in force for this cycle**: ask them to
+   attach it (PDF or link) or say when they can. The team supplies the references; you read them.
 2. The system's purpose in one sentence (e.g. "data acquisition and telemetry for the car").
 3. Team: how many people work on electronics, until when, and whether someone outside the
    subteam can review (advisor, another subsystem).
@@ -86,7 +106,11 @@ Then:
 5. If safety-critical systems are in scope, follow `edf-safety` → *Enabling* (flag in
    `edf.yaml`, DEC, safety reviewer, `safety/` folder).
 6. Tell the team the next step: Phase 1, starting with the regulatory reading and the variable
-   selection.
+   selection. If they have not sent the rulebook yet, ask for it here: the regulatory reading
+   starts from **their** document. Describe what to look for by **topic** (electrical system,
+   batteries, kill switches, data acquisition, radio) and never send them to a section or item
+   number you took from the profile — profile item numbers come from the edition it was built
+   from, and numbering changes between editions and between competitions.
 
 ## 3. Deterministic tools (MCP server `edf`)
 

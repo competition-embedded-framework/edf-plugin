@@ -56,7 +56,10 @@ scores, rankings): you facilitate, compute and record — you do not decide for 
    standards, team limits, local law such as radio rules), systematic reading **including sections
    of other systems** (fuel tank, brakes, recovery bay, airframe...), list with rule → derived REQ →
    how it is met; conflicts resolved in a DEC. Never quote a rule item you have not seen: ask for
-   the document.
+   the document. **The team supplies the rulebook in force; read that one.** Item numbers in the
+   profile only record where a rule was in the edition the profile was built from: use them as
+   topics to look for, find each rule in the team's document, cite the number it has there, and
+   note in the profile what moved, changed or disappeared.
 9. **Write the requirements** (methods §9): one condition each; quantity, value and unit; objective,
    not solution; justification and source. Attributes: ID, title and family, statement with
    "shall", type, origin, justification, priority, verification method (for tests: start instant,

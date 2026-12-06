@@ -2,6 +2,8 @@
 #
 # Built from the framework's reference application (Poli Baja telemetry, thesis Poli-USP 2026).
 # Rule items below were read in the documents cited; re-check them against the CURRENT rulebook.
+# Item numbers belong to the edition read: numbering changes between editions, so use them as
+# topics to find in the team's current rulebook, never as citations.
 
 profile:
   id: baja-sae

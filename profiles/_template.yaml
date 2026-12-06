@@ -3,6 +3,8 @@
 # A profile is a set of HINTS for Phase 1 of the framework. It never replaces reading the current
 # rulebook: every value that ends up in the DPR needs its own source (document, version, item).
 # Fields marked `status: to-confirm` were not checked against a document yet.
+# Item numbers belong to the edition read: numbering changes between editions, so the phase
+# skills use them as topics to find in the team's current rulebook, never as citations.
 #
 # Copy to your repository as edf/profile.yaml and fill in. Remove what does not apply; add what is
 # missing — the format is open.
