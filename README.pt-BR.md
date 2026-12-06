@@ -52,7 +52,7 @@ valor medido. Estimativas ficam marcadas como preliminares, com condição de re
 Depois, no repositório da equipe: *"Vamos começar o projeto de eletrônica com o EDF"*.
 
 O plugin também registra o **servidor MCP `edf`**, com as verificações determinísticas. Ele precisa
-de Python 3.10 ou mais novo e de `pip install "mcp>=1.2" pyyaml`; sem isso as skills continuam
+de Python 3.10 ou mais novo e de `pip install "mcp>=1.2,<3" pyyaml`; sem isso as skills continuam
 funcionando e as verificações são feitas à mão. Detalhes e configuração para outros clientes MCP em
 [mcp-server/README.md](mcp-server/README.md).
 

@@ -40,10 +40,10 @@ and build folders are skipped.
 
 ## Install
 
-Needs Python ≥ 3.10.
+Needs Python ≥ 3.10. Works with the MCP Python SDK 1.x and 2.x (tested with 2.3.0).
 
 ```bash
-pip install "mcp>=1.2" pyyaml
+pip install "mcp>=1.2,<3" pyyaml
 ```
 
 **With the Claude Code plugin**, the server is registered by the plugin's `.mcp.json` (it runs
@@ -81,11 +81,12 @@ block a merge that leaves a requirement without a test.
 
 ## Tests
 
-Only PyYAML needed:
-
 ```bash
 cd mcp-server && python -m unittest discover -s tests -v
 ```
+
+`test_core.py` needs only PyYAML. `test_server_stdio.py` starts the server over stdio and calls the
+tools as a client would; it is skipped when `mcp` is not installed.
 
 `tests/sample_project/` is a small project with planted gaps; it doubles as an example of the
 repository layout.

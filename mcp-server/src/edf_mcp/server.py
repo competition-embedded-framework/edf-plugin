@@ -12,7 +12,12 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from mcp.server.fastmcp import FastMCP
+try:  # mcp >= 2: FastMCP was renamed MCPServer
+    from mcp.server.mcpserver import MCPServer as FastMCP
+    from mcp.server.mcpserver.exceptions import ToolError
+except ImportError:  # mcp 1.x
+    from mcp.server.fastmcp import FastMCP
+    from mcp.server.fastmcp.exceptions import ToolError
 
 from . import core
 
@@ -102,7 +107,7 @@ def get_template(path: str) -> str:
     """Content of one template, e.g. 'phase1/DPR.md' or 'records/DEC.md'."""
     p = (TEMPLATES / path).resolve()
     if TEMPLATES.resolve() not in p.parents or not p.is_file():
-        raise ValueError(f"No template {path}. Use list_templates.")
+        raise ToolError(f"No template {path}. Use list_templates.")
     return p.read_text(encoding="utf-8")
 
 
@@ -117,7 +122,7 @@ def get_profile(profile_id: str) -> str:
     """Content of a profile (YAML), e.g. 'baja-sae', 'rocketry', or '_template' for a new category."""
     p = (PROFILES / f"{profile_id}.yaml").resolve()
     if PROFILES.resolve() not in p.parents or not p.is_file():
-        raise ValueError(f"No profile {profile_id}. Use list_profiles.")
+        raise ToolError(f"No profile {profile_id}. Use list_profiles.")
     return p.read_text(encoding="utf-8")
 
 

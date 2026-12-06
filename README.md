@@ -52,7 +52,7 @@ values. Estimates are marked preliminary with a revision condition.
 Then, in your team's repository: *"Let's start the electronics project with EDF"*.
 
 The plugin also registers the **`edf` MCP server** (deterministic checks). It needs Python ≥ 3.10
-and `pip install "mcp>=1.2" pyyaml`; without them the skills still work and the checks are done by
+and `pip install "mcp>=1.2,<3" pyyaml`; without them the skills still work and the checks are done by
 hand. Details and setup for other MCP clients: [mcp-server/README.md](mcp-server/README.md).
 
 **Claude apps (claude.ai, desktop)** — zip each folder under `skills/` and upload it in
