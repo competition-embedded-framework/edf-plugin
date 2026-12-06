@@ -1,0 +1,85 @@
+# EDF profile — Experimental / student rocketry (solid, hybrid or liquid motors)
+#
+# DRAFT. Competitions (e.g. Spaceport America Cup, Latin American Space Challenge, national
+# festivals) publish their own design, test and evaluation guides. Confirm every item.
+
+profile:
+  id: rocketry
+  name: "Student rocketry"
+  vehicle_type: rocket
+  propulsion: "solid, hybrid or liquid motor"
+  status: draft
+  last_reviewed: 2026-12-06
+
+rulebooks:
+  - name: "Competition rules and design/test/evaluation guide"
+    organiser: ""
+    version_read: ""
+    version_current: ""
+    sections_to_read:
+      - "recovery system and avionics requirements (redundancy, commercial altimeters, arming)"
+      - "telemetry and tracking (GNSS, radio)"
+      - "batteries, arming switches accessible from outside, pad wait time"
+      - "flight data to submit (apogee, flight profile)"
+  - name: "National regulation"
+    organiser: "aviation authority (airspace/NOTAM), radio authority, explosives/pyrotechnics law"
+    version_read: ""
+    version_current: ""
+    sections_to_read: ["radio licence (amateur or approved bands)", "transport of motors and batteries"]
+
+scope:
+  in_scope:
+    - flight data acquisition and logging (payload/avionics telemetry)
+    - telemetry, tracking and ground station
+    - low-voltage power for these systems
+  out_of_scope_safety_critical:
+    - name: "recovery deployment (altimeters firing e-matches), arming"
+      interface_note: "may read their state; never share a power source or a failure mode with them unless designed under the rules"
+    - name: "ignition system and launch control"
+      interface_note: "ground-side; separate"
+    - name: "propulsion control (valves) in hybrid/liquid rockets"
+      interface_note: "read-only sensors at most"
+
+environment:
+  reference_standards:
+    - "NASA GSFC-STD-7000 (GEVS) and MIL-STD-810 methods as structure for vibration, shock, thermal and pressure"
+    - "Motor thrust curve and the competition guide for acceleration and shock levels"
+  note: "Levels are mostly team-defined (Z) from the motor data and simulation (e.g. OpenRocket/RocketPy), then confirmed by flight data."
+  sectors:
+    - {id: S1, name: "Avionics bay", exposures: [boost acceleration, random vibration, ejection shock, pressure drop with altitude, heat on the pad (sun)], standard_location: "team-defined (Z)", notes: "barometric sensors need vent holes sized for the bay volume"}
+    - {id: S2, name: "Nose cone / payload", exposures: [acceleration, ejection shock, landing impact], standard_location: "team-defined (Z)", notes: "antenna placement: carbon fibre and metal block RF"}
+    - {id: S3, name: "Fin can / motor section", exposures: [high heat, vibration], standard_location: "team-defined (Z)", notes: "avoid electronics here"}
+    - {id: S4, name: "Ground station", exposures: [sun, dust, wind], standard_location: "outdoor equipment", notes: "directional antenna tracking"}
+
+mission_profile_hints:
+  phases: ["integration", "transport", "pad wait (can be hours)", "boost", "coast", "apogee", "descent (drogue/main)", "landing", "recovery and data retrieval"]
+  typical_session_length: "flight of minutes, but the pad wait sets the autonomy"
+  power_cycles_per_event: "few, but each one is critical"
+  storage_and_transport: "motors and batteries follow transport rules"
+
+power:
+  sources: ["dedicated avionics batteries"]
+  generation_on_board: false
+  rule_limits:
+    - {rule: "battery type, retention and arming", item: "", status: to-confirm}
+  mandatory_switches_and_protections:
+    - "arming switches accessible from outside on the pad — to-confirm per competition"
+    - "brown-out during boost (connector vibration, battery under acceleration) must not reset logging"
+
+radio_and_data:
+  allowed_links: ["licensed or licence-free bands per country; amateur radio licence may be required", "GNSS tracker for recovery"]
+  imposed_equipment: ["competition-provided tracker or altimeter, if any — to-confirm"]
+  notes:
+    - "Telemetry will drop at range or after landing: on-board logging is the source of truth."
+
+typical_candidate_variables:
+  - {subsystem: "flight", variables: ["3-axis acceleration (high-g range)", "angular rate", "barometric altitude", "GNSS position and velocity", "temperature"]}
+  - {subsystem: "recovery (read-only)", variables: ["altimeter state", "deployment events"]}
+  - {subsystem: "propulsion", variables: ["chamber/tank pressure (hybrid/liquid, read-only)", "motor case temperature"]}
+  - {subsystem: "power", variables: ["avionics battery voltage"]}
+
+known_pitfalls:
+  - "Many GNSS receivers stop reporting above certain speed/altitude limits (export rules) — check the module before flight."
+  - "Pad wait can be hours: size batteries for the wait plus the flight, at the pad's temperature."
+  - "Landing shock and ejection loads unseat connectors and SD cards — lock them mechanically."
+  - "Sample rate for boost and apogee detection is much higher than for descent: plan logging rates per flight phase."

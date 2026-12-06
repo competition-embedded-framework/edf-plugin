@@ -1,0 +1,92 @@
+# EDF profile — Baja SAE (off-road prototype, single-cylinder combustion engine)
+#
+# Built from the framework's reference application (Poli Baja telemetry, thesis Poli-USP 2026).
+# Rule items below were read in the documents cited; re-check them against the CURRENT rulebook.
+
+profile:
+  id: baja-sae
+  name: "Baja SAE (Brasil and North America)"
+  vehicle_type: ground
+  propulsion: "single-cylinder combustion engine (spec engine), CVT"
+  status: reviewed
+  last_reviewed: 2026-12-06
+
+rulebooks:
+  - name: "Regulamento Administrativo e Técnico Baja SAE Brasil (RATBSB)"
+    organiser: "SAE BRASIL"
+    version_read: "2025, amendment 7"
+    version_current: "check before each cycle"
+    sections_to_read:
+      - "B3 electrical system (switches, protections, battery, harness)"
+      - "B2 powertrain (alternator rule)"
+      - "fuel tank and brakes sections — they restrict sensors installed there"
+  - name: "Baja SAE Rules (North America)"
+    organiser: "SAE International"
+    version_read: "2026"
+    version_current: "check before each cycle"
+    sections_to_read:
+      - "B.10 data acquisition, radios, batteries"
+      - "B.2.7 alternator"
+
+scope:
+  in_scope:
+    - data acquisition and logging
+    - telemetry to the pit
+    - driver dashboard and pit dashboard
+    - low-voltage power distribution for these systems
+  out_of_scope_safety_critical:
+    - name: "kill switches and brake light circuit"
+      interface_note: "the electronics share the battery; the brake light must not be switched off by the master switches"
+    - name: "any control acting on throttle, brakes or CVT"
+      interface_note: "the acquisition system must not disturb ECUs on a shared bus (e.g. CAN listen-only)"
+
+environment:
+  reference_standards:
+    - "ISO 16750-1..5 (2023 editions; older editions only with codes re-checked)"
+    - "ISO 20653 (IP codes)"
+    - "ZVEI Handbook for Robustness Validation of Automotive E/E Modules (2013)"
+  note: "Open off-road vehicle: water, mud, dust and sun reach the driver area. Use the most severe applicable location. Measure vibration and temperature at mounting points in the first track sessions."
+  sectors:
+    - {id: S1, name: "Engine and transmission", exposures: [high vibration, heat, oil, fuel], standard_location: "Engine compartment: on engine / on transmission", notes: "mechanical A,B,J (engine) / U,V (transmission); temperature O,Q; climatic A,D; IP6K9K; chemical A"}
+    - {id: S2, name: "Exposed chassis", exposures: [vibration, shock, water, mud, dust], standard_location: "Exterior: on chassis", notes: "mechanical K; temperature E; climatic D; IP5K4K or IP6K9K; chemical D"}
+    - {id: S3, name: "Driver area (open cockpit)", exposures: [sun, water, dust, vibration], standard_location: "Passenger compartment exposed to direct sun", notes: "mechanical D,E,K,L; temperature H; climatic G; IP5K0 (raise if splashed); chemical B"}
+    - {id: S4, name: "Unsprung masses (wheels, suspension)", exposures: [severe shock and vibration, water, mud], standard_location: "Exterior: wheels and suspension", notes: "mechanical H,I,O,T; temperature H; climatic E; IP6K9K; chemical D"}
+    - {id: S5, name: "Special compartments (battery, tank)", exposures: [fluids, heat], standard_location: "team-defined (Z)", notes: "define with the team; check tank-area rules"}
+
+mission_profile_hints:
+  phases: ["static inspection", "dynamic events (acceleration, maneuverability, suspension/traction)", "endurance race (about 4 h)", "practice and test days"]
+  typical_session_length: "endurance ~4 h; practice sessions shorter but more frequent"
+  power_cycles_per_event: "count them — many short cycles during inspection and practice"
+  storage_and_transport: "truck/trailer transport on rough roads; storage between seasons"
+
+power:
+  sources: ["battery (shared with brake light and other loads)"]
+  generation_on_board: false     # Baja SAE Brasil forbids the alternator (RATBSB 2025, item B2.15.1). North America 2026 allows approved alternators (item B.2.7.16).
+  rule_limits:
+    - {rule: "max 240 Wh per battery and 360 Wh in total; lithium batteries need specific enclosure and position", item: "RATBSB 2025 B3.2", status: read}
+    - {rule: "overcurrent protection on the ungrounded battery pole, less than 150 mm of conductor to the terminal", item: "RATBSB 2025 B3.3 / B3.7", status: read}
+    - {rule: "protections tripping above 1 A need a sizing memo approved by the organisers", item: "RATBSB 2025 B3.7.4", status: read}
+    - {rule: "safety-circuit harness: flame-retardant insulation ≥ 70 °C / 250 V, sealed connectors ≥ IP65, crimped or soldered terminals", item: "RATBSB 2025 B3.8.1", status: read}
+    - {rule: "lithium cell packs must be assembled by a battery manufacturer", item: "SAE Baja 2026 B.10.1.1.2", status: read}
+  mandatory_switches_and_protections:
+    - "instrumentation, telemetry and data logger must be switchable off by their own switch or the master switch (RATBSB 2025 B3.3.3)"
+    - "brake light must not be switched off by the master switches"
+
+radio_and_data:
+  allowed_links: ["local radio rules apply; must not interfere with organiser communications (SAE Baja 2026 B.10.7)", "cellular (4G) where there is coverage"]
+  imposed_equipment: []
+  notes:
+    - "SAE Baja 2026 B.10.6: data acquisition systems that give information to the driver must appear in the cost report"
+
+typical_candidate_variables:
+  - {subsystem: "engine and CVT", variables: ["engine rpm", "secondary/driven pulley rpm", "CVT temperature", "engine head temperature", "fuel level"]}
+  - {subsystem: "suspension and steering", variables: ["damper travel (4)", "steering angle"]}
+  - {subsystem: "brakes", variables: ["front and rear brake line pressure", "brake disc temperature"]}
+  - {subsystem: "overall performance", variables: ["wheel speed", "GNSS position and speed", "3-axis acceleration and rotation", "battery voltage", "onboard video"]}
+
+known_pitfalls:
+  - "Off-road tracks often have no Wi-Fi and weak cellular coverage: log locally first, treat the link as best-effort, backfill later."
+  - "Abrupt power cuts corrupt files being written: choose formats and flush intervals that survive them; protect the SD card."
+  - "A slow voltage ramp (battery sagging) can hang a single-board computer — a low-voltage disconnect with hysteresis helps."
+  - "Never transmit on a CAN bus the powertrain depends on unless that is a requirement; listen-only by default."
+  - "Clock at boot: without network there is no time; a battery-backed RTC gives absolute time from the first sample."

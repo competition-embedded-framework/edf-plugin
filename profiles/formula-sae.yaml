@@ -1,0 +1,79 @@
+# EDF profile — Formula SAE / Formula Student (combustion and electric)
+#
+# DRAFT. Only the items with status `read` were checked in a document. Everything else must be
+# confirmed against the current rulebook of YOUR competition (FSAE, FSG, FS UK, FSAE Brasil...).
+
+profile:
+  id: formula-sae
+  name: "Formula SAE / Formula Student"
+  vehicle_type: ground
+  propulsion: "combustion (CV) or electric (EV); driverless variants exist"
+  status: draft
+  last_reviewed: 2026-12-06
+
+rulebooks:
+  - name: "Formula SAE Rules / Formula Student Rules / competition handbook"
+    organiser: "SAE International, Formula Student Germany or the national organiser"
+    version_read: ""
+    version_current: "check before each cycle"
+    sections_to_read:
+      - "low-voltage system, master switches, shutdown circuit"
+      - "data logger / energy meter requirements (EV)"
+      - "batteries (LV), wiring and connectors"
+      - "radio and telemetry"
+
+scope:
+  in_scope:
+    - data acquisition and logging
+    - telemetry
+    - steering-wheel display and pit software
+    - low-voltage power distribution for these systems
+  out_of_scope_safety_critical:
+    - name: "HV tractive system, accumulator management, insulation monitoring"
+      interface_note: "only LV signals and status read from it"
+    - name: "shutdown circuit, brake system plausibility, throttle control"
+      interface_note: "acquisition may read signals; it must never be part of the safety chain unless designed under the rules"
+    - name: "autonomous system (driverless class)"
+      interface_note: "its own safety requirements apply"
+
+environment:
+  reference_standards:
+    - "ISO 16750-1..5 and ISO 20653 (as for Baja)"
+  note: "Closed circuit on asphalt: less mud than Baja, higher speeds and aerodynamic loads; rain sessions still happen. Measure at mounting points."
+  sectors:
+    - {id: S1, name: "Engine/motor and drivetrain", exposures: [vibration, heat], standard_location: "Engine compartment", notes: "EV: motor and inverter area — check HV segregation rules"}
+    - {id: S2, name: "Chassis/monocoque side pods", exposures: [vibration, water spray], standard_location: "Exterior: on chassis", notes: ""}
+    - {id: S3, name: "Cockpit and steering wheel", exposures: [sun, rain, vibration], standard_location: "Passenger compartment exposed to direct sun", notes: "steering wheel is removable: connector cycles"}
+    - {id: S4, name: "Uprights, wheels, suspension", exposures: [shock, vibration, brake heat], standard_location: "Exterior: wheels and suspension", notes: ""}
+    - {id: S5, name: "LV battery / accumulator area", exposures: [heat], standard_location: "team-defined (Z)", notes: ""}
+
+mission_profile_hints:
+  phases: ["technical inspection", "acceleration", "skidpad", "autocross", "endurance (~22 km with driver change)", "testing days"]
+  typical_session_length: "endurance about 25–30 min — confirm for your event"
+  power_cycles_per_event: "count, incl. inspection"
+  storage_and_transport: "trailer transport; storage between seasons"
+
+power:
+  sources: ["LV battery", "DC-DC from the HV accumulator (EV)", "alternator (some CV cars)"]
+  generation_on_board: unknown   # CV with alternator → charge balance and transients; EV → DC-DC behaviour
+  rule_limits:
+    - {rule: "LV battery type, mounting and protection", item: "", status: to-confirm}
+  mandatory_switches_and_protections:
+    - "master switches and shutdown circuit — read the rules; the acquisition system is downstream, not part of them"
+
+radio_and_data:
+  allowed_links: ["check rules and local law"]
+  imposed_equipment:
+    - "Formula Student Germany: an official data logger is installed in electric cars; the team provides vehicle-side connectors, protected supply and the CAN connection (FSG 2023, status: read)"
+  notes: []
+
+typical_candidate_variables:
+  - {subsystem: "powertrain", variables: ["engine/motor rpm", "throttle position", "coolant and oil temperature (CV)", "inverter and motor temperature (EV)", "accumulator voltage/current/temperature (EV, read-only)"]}
+  - {subsystem: "chassis", variables: ["damper travel (4)", "steering angle", "ride height", "wheel speeds"]}
+  - {subsystem: "brakes and tyres", variables: ["brake pressures", "disc temperature", "tyre temperature"]}
+  - {subsystem: "vehicle dynamics", variables: ["IMU acceleration and yaw rate", "GNSS", "lap timing", "aero pressure taps"]}
+
+known_pitfalls:
+  - "The data dictionary (CAN DBC) is shared with other subsystems: define it per quantity and give it one owner."
+  - "Removable steering wheel: connector wear and pin assignment are a recurring source of faults."
+  - "Driver change during endurance: logging must survive a power cycle mid-session."

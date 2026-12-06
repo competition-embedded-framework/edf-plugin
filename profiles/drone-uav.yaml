@@ -1,0 +1,80 @@
+# EDF profile — Drones / UAV (multirotor, fixed wing, VTOL) in student competitions
+#
+# DRAFT. Competitions differ a lot (mission-based, autonomous, payload delivery, indoor/outdoor).
+# Fill `rulebooks` with your competition and confirm every item.
+
+profile:
+  id: drone-uav
+  name: "Drones / UAV"
+  vehicle_type: aircraft
+  propulsion: "electric (LiPo/Li-ion), occasionally hybrid or combustion"
+  status: draft
+  last_reviewed: 2026-12-06
+
+rulebooks:
+  - name: "Competition rules and mission description"
+    organiser: ""
+    version_read: ""
+    version_current: ""
+    sections_to_read:
+      - "aircraft limits (mass, size, energy), failsafes, kill switch / flight termination"
+      - "radio links and frequencies, telemetry"
+      - "autonomy requirements, payload, safety inspection"
+  - name: "National aviation and radio regulation"
+    organiser: "e.g. ANAC/DECEA and ANATEL in Brazil; FAA and FCC in the USA"
+    version_read: ""
+    version_current: ""
+    sections_to_read: ["registration, operating limits, airspace", "certified/approved radio equipment"]
+
+scope:
+  in_scope:
+    - payload and mission sensors, data acquisition and logging
+    - telemetry and ground-station software
+    - companion computer services that are not flight-critical
+    - low-voltage power distribution for these systems
+  out_of_scope_safety_critical:
+    - name: "flight controller, ESCs and motors, attitude control"
+      interface_note: "read telemetry (e.g. MAVLink) — do not modify control loops under this framework"
+    - name: "RC link, failsafe, return-to-home, flight termination"
+      interface_note: "the payload must not be able to trigger them unless required and designed under the rules"
+
+environment:
+  reference_standards:
+    - "No single standard fits small UAV competitions. RTCA DO-160 and MIL-STD-810 methods can give structure and severity ideas."
+    - "ISO 20653 IP codes are still a convenient language for dust/water."
+  note: "Most levels will be team-defined (Z) — measure vibration on the airframe (propeller frequencies) and temperature in the bay in the first flights."
+  sectors:
+    - {id: S1, name: "Arms / near motors and propellers", exposures: [high-frequency vibration, airflow, magnetic fields from power wiring], standard_location: "team-defined (Z)", notes: ""}
+    - {id: S2, name: "Central body / avionics bay", exposures: [vibration, heat from ESCs and companion computer, sun], standard_location: "team-defined (Z)", notes: "isolate IMU/sensors from vibration"}
+    - {id: S3, name: "Payload / gimbal", exposures: [vibration, dust, water if outdoor], standard_location: "team-defined (Z)", notes: ""}
+    - {id: S4, name: "Ground station", exposures: [sun, rain, dust], standard_location: "outdoor equipment", notes: "laptop screens unreadable in sun — check contrast"}
+
+mission_profile_hints:
+  phases: ["pre-flight checks", "takeoff", "mission (cruise/hover/payload ops)", "landing", "battery swap", "transport"]
+  typical_session_length: "flight 10–30 min per battery; several flights per day"
+  power_cycles_per_event: "one per battery swap — many"
+  storage_and_transport: "LiPo storage and transport rules apply"
+
+power:
+  sources: ["flight battery (shared)", "separate avionics/payload battery (optional)"]
+  generation_on_board: false
+  rule_limits:
+    - {rule: "battery energy/cell count/chemistry limits", item: "", status: to-confirm}
+  mandatory_switches_and_protections:
+    - "check arming/kill-switch rules; payload power should not compromise the flight battery reserve"
+
+radio_and_data:
+  allowed_links: ["approved/certified radios only; check bands and power for your country", "keep payload telemetry from interfering with the RC and video links"]
+  imposed_equipment: ["remote ID / tracker, if the rules or law require it — to-confirm"]
+  notes: []
+
+typical_candidate_variables:
+  - {subsystem: "propulsion and power", variables: ["battery voltage and current", "per-cell voltage", "motor/ESC temperature"]}
+  - {subsystem: "flight state (read from flight controller)", variables: ["attitude", "GNSS position", "altitude", "airspeed (fixed wing)", "flight mode"]}
+  - {subsystem: "payload / mission", variables: ["camera images", "mission sensor readings", "payload release state"]}
+  - {subsystem: "structure", variables: ["vibration at the IMU", "bay temperature"]}
+
+known_pitfalls:
+  - "Battery voltage sag under load: size autonomy with the loaded discharge curve and end-of-life capacity."
+  - "Power cables near the compass/magnetometer corrupt heading."
+  - "Every gram counts: the mass budget is often the tightest Phase 2 budget."

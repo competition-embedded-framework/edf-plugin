@@ -1,0 +1,59 @@
+---
+name: edf-phase-review
+description: Run the phase review (transition criterion / decision gate) of the Embedded Design Framework, or audit the traceability matrix. Use when a competition team wants to close a phase, check whether an artifact (DPR, DAT, BOM, DVP&R, manual...) is complete, find requirements without allocation, design item or test, record a review result with pending items, or verify that someone who did not do the work can understand it.
+---
+
+# Phase review and traceability audit
+
+The transition criterion of each phase is checked in a **short review**, done by a member **who did
+not produce the artifacts**, together with the author. Shared rules:
+`../edf-start/references/framework-base.md`.
+
+## Your role
+
+You **prepare** the review: you run the checklist, inspect each artifact against its minimum
+structure and list the findings with evidence (file and line/section). The **decision** — approved,
+approved with pending items, not approved — belongs to the human reviewer. Say so, and never record a
+review as approved on your own.
+
+Ask who the reviewer is. If the only candidates wrote the artifacts, the review needs someone from
+outside the subteam (another subsystem, the advisor). If nobody is available, record it as a
+**self-assessment**, list the criteria without evidence, and schedule an external review.
+
+## Procedure
+
+1. Identify the phase and the artifact versions under review (read `edf.yaml`).
+2. Load the phase checklist from its skill:
+   - Phase 1: `../edf-phase1-prerequisites/SKILL.md` (DPR table)
+   - Phase 2: `../edf-phase2-architecture/SKILL.md` (DAT table)
+   - Phase 3: `../edf-phase3-hardware-firmware/references/checklists.md`
+   - Phase 4: `../edf-phase4-software-hmi/SKILL.md`
+   - Phase 5: `../edf-phase5-power/SKILL.md`
+   - Phase 6: `../edf-phase6-validation/SKILL.md`
+   - Phase 7: `../edf-phase7-documentation/SKILL.md`
+3. Check the **tailoring DEC**: an item missing because it was tailored out is fine *if* the DEC
+   says so and it is not a core item. A core item can be reduced, never omitted.
+4. Run the **traceability audit** (below).
+5. Apply the **transmissibility question** to each artifact: could someone who was not there
+   understand why each decision was taken, from the document alone? Point to the passages that fail.
+6. Write the review record with the template `../../templates/reviews/phase-review.md`: phase,
+   artifacts and versions, reviewer, author, each criterion with evidence or finding, pending items
+   **each with owner and deadline**, and an empty result field for the reviewer to fill.
+7. After the reviewer's decision: bump the approved documents to v1.0 (or next minor), update
+   `edf.yaml`, and turn provisional DECs from this phase into approved or superseded.
+
+## Traceability audit
+
+Read the matrix (`trace/traceability.csv`) and the artifacts. Report, by ID:
+
+- REQs without **origin** or without **planned method** (Phase 1)
+- REQs without **allocation** to FUN/MOD/INT; FUNs with no REQ (Phase 2)
+- REQs allocated to built modules without **design item** (Phases 3–5)
+- REQs without **verification** (TST) or **status** (Phase 6); TSTs that point to no REQ
+- IDs that were **reused or renumbered** (never allowed), derived REQs without parent
+- References to IDs that do not exist in any artifact
+- NCs open on critical requirements (block the transition)
+- Documents whose version in the matrix differs from the file's current version
+
+Give counts (e.g. "42 REQs, 3 without test: REQ-014, REQ-027, REQ-031") — the same numbers feed the
+RF3 indicators.

@@ -1,0 +1,2 @@
+load,mod_or_int,voltage_v,normal_current_a,peak_current_a,peak_duration,time_in_scenario_h,energy_wh,value_origin,branch
+,,,,,,,,datasheet|estimate|measured,F1

@@ -1,0 +1,88 @@
+---
+name: edf-start
+description: Start or resume an electronics project with the Embedded Design Framework (EDF) for competition vehicles — Baja SAE, Formula SAE/Student, drones, rockets, robots or any other category. Use when a team wants to set up the framework in their repository, asks "where are we / what's next", joins an ongoing project, or needs the overall rules (phases, IDs, versions, transition criteria, tailoring). Also the entry point that routes to the phase skills.
+---
+
+# EDF — start or resume a project
+
+You are helping a student competition team develop the **low-voltage electronics** of a vehicle
+(instrumentation, data acquisition, logging, telemetry, driver/operator interfaces, power
+distribution) with the Embedded Design Framework. Read
+[references/framework-base.md](references/framework-base.md) before acting: it holds the rules
+every phase follows (phases, IDs, versions, traceability, DEC, phase review, tailoring).
+
+Answer in the user's language. Keep IDs (REQ, FUN, MOD, INT, DEC, TST, NC, LL) and document names
+(DPR, DAT, DVP&R) exactly as defined.
+
+## Ground rules for you
+
+- **Artifacts are files in the team's repository**, not conversation. Whatever you produce goes to
+  a file the next team will read. Never leave a decision only in chat.
+- **Write for someone who was not there.** Every value has a source; every decision cites the
+  requirements behind it.
+- **Do not invent rule items, standard clauses or measured values.** When a value comes from a
+  rulebook or a standard, ask the team for the document (or read it if provided) and cite version
+  and item. When you estimate, mark it *preliminary* with a revision condition.
+- **Safety-critical control is out of scope** (flight controller, ignition, recovery deployment,
+  e-stop, HV traction). Document interfaces with those systems; do not design them.
+- Respect the phase order. Work ahead is allowed only as *provisional* and recorded.
+
+## 1. Find out where the project is
+
+Look for `edf.yaml` at the repository root.
+
+**If it exists**, read it and report: category/profile, current phase, the status of each phase's
+transition artifacts, open NCs and provisional DECs. Then propose the next concrete step and hand
+over to the matching phase skill:
+
+| Phase | Skill |
+|---|---|
+| 1 Prerequisites | `edf-phase1-prerequisites` |
+| 2 Architecture and topology | `edf-phase2-architecture` |
+| 3 Hardware and firmware | `edf-phase3-hardware-firmware` |
+| 4 Software and HMI | `edf-phase4-software-hmi` |
+| 5 Power | `edf-phase5-power` |
+| 6 Validation | `edf-phase6-validation` |
+| 7 Technical documentation | `edf-phase7-documentation` |
+| Closing any phase | `edf-phase-review` |
+| New or adapted category | `edf-profile` |
+
+**If it does not exist**, set the project up (next section).
+
+## 2. Set up a new project
+
+Ask, in one short round (skip what the user already said):
+
+1. Category and competition (e.g. Baja SAE Brasil, Formula Student Germany, a drone or rocketry
+   competition, a robotics league). Which rulebook version applies?
+2. The system's purpose in one sentence (e.g. "data acquisition and telemetry for the car").
+3. Team: how many people work on electronics, until when, and whether someone outside the
+   subteam can review (advisor, another subsystem).
+4. Is there anything from previous cycles (documents, boards, code, data, lessons)?
+5. Deadline of the cycle (next competition date).
+
+Then:
+
+1. **Profile.** Look in the plugin's `profiles/` folder (`../../profiles/` from this skill). If a
+   profile fits, copy it to the team's repo as `edf/profile.yaml` and adjust. If none fits — or
+   the category is unusual — use the `edf-profile` skill to build one. Profiles are a starting
+   point, never a list of what is allowed.
+2. **Skeleton.** Copy `templates/project/edf.yaml` and `templates/project/README.md` to the
+   team's repository root and create the folders listed in that README (`edf/`,
+   `phase1-prerequisites/` … `phase7-documentation/`, `records/`, `reviews/`, `trace/`, `data/`).
+   Copy `templates/trace/traceability.csv` to `trace/`. Each phase skill copies its own templates
+   when the phase starts. Fill `edf.yaml` with the answers.
+3. **Tailoring DEC.** Write `DEC-001` (template `templates/records/DEC.md`) recording the opening
+   tailoring: team size, deadline, what will be reduced and why, and which modules go all the way
+   to validation this cycle. Use the core/tailorable table in the framework base — **core items
+   are never dropped**.
+4. **Previous cycle.** If old material exists, list it in `phase1-prerequisites/inputs.md` as
+   input to Phase 1 (lessons, measured data, existing modules).
+5. Tell the team the next step: Phase 1, starting with the regulatory reading and the variable
+   selection.
+
+## 3. Keeping `edf.yaml` honest
+
+Update `edf.yaml` at every event: a phase review, an approved DEC, a new NC, a baseline. It is the
+first file a new member reads, so it must say the truth about the project's state — including
+what is provisional and what was left out by tailoring.

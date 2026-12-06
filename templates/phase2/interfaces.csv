@@ -1,0 +1,2 @@
+int_id,origin,destination,type,medium_protocol_rate,connector_pinout,content_ref,reqs,owner
+INT-01,,,power|analog|data|mechanical,,,,,

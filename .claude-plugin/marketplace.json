@@ -1,0 +1,14 @@
+{
+  "name": "competition-embedded-framework",
+  "owner": {
+    "name": "competition-embedded-framework"
+  },
+  "plugins": [
+    {
+      "name": "edf",
+      "source": "./",
+      "description": "Embedded Design Framework for competition vehicles: phase skills, artifact templates and competition profiles.",
+      "version": "0.1.0"
+    }
+  ]
+}

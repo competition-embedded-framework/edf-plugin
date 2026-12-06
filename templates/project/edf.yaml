@@ -1,0 +1,27 @@
+# EDF project state — the first file a new member reads. Keep it true.
+# Updated at project events: phase reviews, approved DECs, new NCs, baselines.
+
+project:
+  name: ""                       # e.g. "Data acquisition and telemetry"
+  team: ""
+  category_profile: edf/profile.yaml
+  cycle: ""                      # e.g. "2026/2027"
+  deadline: ""                   # next competition date
+  electronics_members: 0
+  reviewer: ""                   # someone who does not write the artifacts (advisor, other subsystem)
+
+tailoring_dec: DEC-001           # opening decision: what was reduced and why, which modules go to validation
+
+phases:
+  1-prerequisites:     {status: not-started, artifacts: {DPR: "", traceability: ""}, review: ""}
+  2-architecture:      {status: not-started, artifacts: {DAT: "", data_dictionary: ""}, review: ""}
+  3-hardware-firmware: {status: not-started, modules: {}, review: ""}
+  4-software-hmi:      {status: not-started, artifacts: {}, review: ""}
+  5-power:             {status: not-started, artifacts: {}, review: ""}
+  6-validation:        {status: not-started, artifacts: {DVPR: ""}, review: ""}
+  7-documentation:     {status: not-started, baseline: "", review: ""}
+# status: not-started | in-progress | provisional (started before the previous phase closed) | in-review | approved
+
+open_ncs: []                     # e.g. [NC-004]
+provisional_decs: []             # decisions taken ahead of a phase closing, to revisit
+next_steps: []                   # concrete, with owner

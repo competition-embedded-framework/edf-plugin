@@ -1,0 +1,69 @@
+# EDF competition profile — template
+#
+# A profile is a set of HINTS for Phase 1 of the framework. It never replaces reading the current
+# rulebook: every value that ends up in the DPR needs its own source (document, version, item).
+# Fields marked `status: to-confirm` were not checked against a document yet.
+#
+# Copy to your repository as edf/profile.yaml and fill in. Remove what does not apply; add what is
+# missing — the format is open.
+
+profile:
+  id: my-category                 # short id, kebab-case
+  name: "Category name"
+  vehicle_type: ground | aircraft | rocket | robot | watercraft | other
+  propulsion: ""                  # combustion, electric, solid motor, ...
+  status: draft                   # draft | reviewed (by someone who read the rulebook)
+  last_reviewed: YYYY-MM-DD
+
+rulebooks:                        # every document the electronics must comply with
+  - name: ""
+    organiser: ""
+    version_read: ""
+    version_current: ""
+    url: ""
+    sections_to_read:             # electronics sections AND places/quantities (tanks, brakes, bays...)
+      - ""
+
+scope:
+  in_scope:                       # what the framework covers here (low-voltage electronics)
+    - data acquisition and logging
+    - telemetry
+    - driver/pilot/operator and crew interfaces
+    - low-voltage power distribution for these systems
+  out_of_scope_safety_critical:   # designed under their own rules; document only the interfaces
+    - name: ""
+      interface_note: ""
+
+environment:
+  reference_standards:            # structure and severity references, not certification
+    - ""
+  note: "Measured levels on the real vehicle override the standard's values."
+  sectors:                        # mounting zones of the vehicle
+    - id: S1
+      name: ""
+      exposures: []               # vibration, shock, heat, water, dust, fluids, sun, pressure...
+      standard_location: ""       # nearest location in the reference standard, or "team-defined (Z)"
+      notes: ""
+
+mission_profile_hints:            # what to count for the mission profile (Phase 1 §4)
+  phases: []                      # e.g. static inspection, practice, endurance race; or pad, boost, coast...
+  typical_session_length: ""
+  power_cycles_per_event: ""
+  storage_and_transport: ""
+
+power:
+  sources: []                     # own battery, shared battery, alternator...
+  generation_on_board: unknown    # true | false | unknown (decides load dump / charge balance)
+  rule_limits: []                 # each: {rule: "", item: "", status: to-confirm}
+  mandatory_switches_and_protections: []
+
+radio_and_data:
+  allowed_links: []               # bands, power, licences
+  imposed_equipment: []           # official loggers, transponders, trackers
+  notes: []
+
+typical_candidate_variables:      # checklist for Phase 1 §1 — NOT a selection
+  - subsystem: ""
+    variables: []
+
+known_pitfalls: []                # lessons other teams in this category learned the hard way

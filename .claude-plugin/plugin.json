@@ -1,0 +1,22 @@
+{
+  "name": "edf",
+  "version": "0.1.0",
+  "description": "Embedded Design Framework for competition vehicles: seven phases, transition criteria, traceability, decision records and artifact templates, adapted to any category (Baja SAE, Formula SAE, drones, rockets, robots...).",
+  "author": {
+    "name": "Calebe Mignella Gutirrez and Rodrigo Massao Tibana"
+  },
+  "homepage": "https://github.com/competition-embedded-framework/embedded-design-framework",
+  "repository": "https://github.com/competition-embedded-framework/edf-plugin",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "embedded-systems",
+    "systems-engineering",
+    "requirements-traceability",
+    "baja-sae",
+    "formula-sae",
+    "formula-student",
+    "drones",
+    "rocketry",
+    "student-competition"
+  ]
+}
