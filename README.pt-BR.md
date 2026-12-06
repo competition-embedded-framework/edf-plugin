@@ -8,10 +8,12 @@ qualquer ferramenta que leia Agent Skills) conduzir uma equipe universitária pe
 para a eletrônica de baixa tensão de veículos de competição: **Baja SAE, Fórmula SAE / Formula
 Student, drones, foguetes, robôs ou qualquer outra categoria**.
 
-> **Situação:** v0.5, rascunho. Construído a partir do Capítulo 5 do TCC (Poli-USP, 2026). Os
+> **Situação:** v0.7.1, rascunho. Construído a partir do Capítulo 5 do TCC (Poli-USP, 2026). Os
 > documentos do framework serão finais depois da aprovação do trabalho.
 
-**Chegou agora?** Instale (abaixo) e leia o [guia de uso para a equipe](docs/USAGE.pt-BR.md).
+**Chegou agora?** Instale (abaixo, ou pelo
+[guia passo a passo com imagens](https://competition-embedded-framework.github.io/pt/instalar/))
+e leia o [guia de uso para a equipe](docs/USAGE.pt-BR.md).
 
 ## O que ele faz
 
