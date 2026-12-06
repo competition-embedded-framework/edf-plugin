@@ -102,10 +102,11 @@ In prose, cite content then ID: "the 2 s maximum delay (REQ-018)". In tables, ID
 ## Decision record (DEC)
 
 Decisions that affect more than one artifact or are hard to reverse get a short record: ID and
-title; status (provisional, approved, superseded by DEC-x); question and REQs involved;
+title; status (proposed, provisional, approved, superseded by DEC-x — *proposed* when the
+assistant drafted it, until a person of the team approves it); question and REQs involved;
 alternatives, including discarded ones; criteria and analysis (weights and scores, or the argument
 in a judgement call); decision and justification; **premises** (if false, revisit); implications
-(artifacts and phases affected); author, reviewer, date. Formal, informal and judgement decisions
+(artifacts and phases affected); proposed by, approved by, date. Formal, informal and judgement decisions
 are all accepted — all of them leave a record, even a few lines long.
 
 ## Phase review

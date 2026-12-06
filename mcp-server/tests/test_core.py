@@ -158,6 +158,24 @@ class StatusCoverageRecords(unittest.TestCase):
                 core.load_project(d)
 
 
+class PendingDecs(unittest.TestCase):
+    def test_proposed_dec_is_listed_and_gated(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "p"
+            shutil.copytree(SAMPLE, root)
+            (root / "records" / "DEC-003-fuse.md").write_text(
+                "# DEC-003 — eFuse on 5 V channels\n\n| Field | Content |\n|---|---|\n"
+                "| Status | proposed |\n"
+                "| Proposed by / approved by / date | assistant (delegated by Ana) / pending / 2026-12-06 |\n",
+                encoding="utf-8")
+            self.assertEqual(core.project_status(root)["pending_decs_from_files"], ["DEC-003"])
+            gate = core.check_transition(root, 3)
+            item = [i for i in gate["items"] if i["criterion"].startswith("Proposed or provisional DECs")][0]
+            self.assertEqual(item["result"], "manual")
+            self.assertIn("DEC-003", item["detail"])
+            self.assertEqual(core.project_status(SAMPLE)["pending_decs_from_files"], [])
+
+
 class Report(unittest.TestCase):
     def test_report_written_with_state_and_gaps(self):
         with tempfile.TemporaryDirectory() as d:

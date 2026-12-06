@@ -105,6 +105,11 @@ seguro.
   Componentes, limites e o resultado de um ensaio são decididos por pessoas.
 - **"A IA disse que está certo" não é revisão.** A revisão de fase é sempre de uma pessoa que não é
   autora.
+- **Pedir para ele decidir gera uma proposta.** Se você disser "decide você", a DEC sai como
+  *proposta* (proposta pelo assistente, aprovação pendente) e aparece como pendência até alguém da
+  equipe aprovar, mudar ou substituir.
+- **Os números dele vão para o ensaio.** Valores que o assistente calcula numa revisão de projeto
+  são preliminares; cada correção vem com um ensaio de bancada planejado.
 - **Nada fica só na conversa.** Se uma decisão foi tomada no chat, peça para registrar em um DEC.
 - **Identificadores nunca mudam nem são reaproveitados.** O número de um item apagado nunca vai
   para outro.

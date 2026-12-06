@@ -38,7 +38,9 @@ safety requirements, and no NC on an L2/L3 requirement accepted by DEC.
    - Phase 6: `../edf-phase6-validation/SKILL.md`
    - Phase 7: `../edf-phase7-documentation/SKILL.md`
 3. Check the **tailoring DEC**: an item missing because it was tailored out is fine *if* the DEC
-   says so and it is not a core item. A core item can be reduced, never omitted.
+   says so and it is not a core item. A core item can be reduced, never omitted. List every DEC of
+   the phase still **proposed** or **provisional** (especially those drafted by the assistant):
+   each one is a pending item until a person approves, changes or supersedes it.
 4. Run the **traceability audit** (below).
 5. Apply the **transmissibility question** to each artifact: could someone who was not there
    understand why each decision was taken, from the document alone? Point to the passages that fail.

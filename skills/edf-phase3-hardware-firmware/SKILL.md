@@ -45,7 +45,10 @@ configured services, under the same version control. **Verification steps stay t
    micro-interruptions): reverse-polarity protection, TVS, decoupling. Analog inputs: anti-aliasing
    filter and overvoltage protection. Test points and debug access. Before layout: ERC plus an
    inspection review (interfaces, values and power ratings, protections, decoupling, estimated
-   consumption vs the energy budget).
+   consumption vs the energy budget). Record the review in the module's folder; every correction
+   it proposes becomes a DEC (status *proposed* if you drafted it) and every computed value a
+   planned bring-up or DVP&R check linked to its REQ — the board confirms the numbers, not the
+   review.
 3. **Layout and fabrication.** Place by functional block; separate sensitive analog from digital and
    power; continuous ground plane; trace widths/clearances per IPC-2221B; fab house rules set before
    routing; outline, connectors and holes checked against the enclosure for the sector. Package

@@ -224,6 +224,20 @@ def current_phase(proj: Project) -> int:
     return 7
 
 
+def pending_decs(proj: Project) -> list[str]:
+    """DEC files whose status is still proposed or provisional (not yet approved by a person)."""
+    out = []
+    for p in proj.files:
+        if not re.match(r"DEC-\d+", p.name):
+            continue
+        t = p.read_text(encoding="utf-8", errors="replace").lower()
+        m = re.search(r"\|\s*status\s*\|\s*([^|]+)\|", t)
+        st = m.group(1) if m else ""
+        if any(k in st for k in ("proposed", "provisional", "propost", "provis")):
+            out.append(ID_RE.search(p.name).group(0))
+    return sorted(set(out), key=id_sort_key)
+
+
 def project_status(root: str | Path) -> dict:
     proj = load_project(root)
     cfg = proj.config
@@ -243,6 +257,7 @@ def project_status(root: str | Path) -> dict:
         "open_ncs_from_files": sorted(open_ncs, key=id_sort_key),
         "open_ncs_in_edf_yaml": cfg.get("open_ncs", []),
         "provisional_decs": cfg.get("provisional_decs", []),
+        "pending_decs_from_files": pending_decs(proj),
         "safety_module": cfg.get("safety_module", {"enabled": False}),
         "next_steps": cfg.get("next_steps", []),
     }
@@ -632,6 +647,9 @@ def check_transition(root: str | Path, phase: int | None = None) -> dict:
     reviews = [p for p in _find(proj, "reviews", "*.md") if re.search(rf"phase[-_ ]?{phase}\b", p.name, re.I)]
     items.append(_item("Phase review record", "ok" if reviews else "missing",
                        ", ".join(_rel(proj, r) for r in reviews) or f"expected reviews/phase{phase}-*.md"))
+    pend = pending_decs(proj)
+    items.append(_item("Proposed or provisional DECs approved, changed or superseded by a person",
+                       "manual" if pend else "ok", ", ".join(pend)))
     items.append(_item("Review by a person (recommended: not an author; else self-review noted in the tailoring DEC); "
                        "result recorded by the reviewer", "manual"))
 

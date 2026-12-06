@@ -103,6 +103,11 @@ always out of scope. The assistant never declares a system safe.
   limits and test results are decided by people.
 - **"The AI said it's fine" is not a review.** A phase review is always done by a person who is not
   an author.
+- **Asking it to decide gives a proposal.** If you say "decide it yourself", the DEC comes out as
+  *proposed* (proposed by the assistant, approval pending) and shows up as pending until someone
+  of the team approves, changes or replaces it.
+- **Its numbers get tested.** Values the assistant computes in a design review are preliminary;
+  each correction comes with a planned bench test.
 - **Nothing stays only in chat.** If a decision was made in the conversation, ask for a DEC.
 - **IDs are never changed or reused.** The number of a deleted item is never given to another one.
 - **Profile items marked "to confirm"** must be checked against the current rulebook first.

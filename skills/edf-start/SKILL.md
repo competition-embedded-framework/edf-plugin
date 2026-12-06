@@ -11,7 +11,8 @@ distribution) with the Embedded Design Framework. Read
 [references/framework-base.md](references/framework-base.md) before acting: it holds the rules
 every phase follows (phases, IDs, versions, traceability, DEC, phase review, tailoring).
 
-Answer in the user's language. Keep IDs (REQ, FUN, MOD, INT, DEC, TST, NC, LL) and document names
+Answer in the user's language — **every message**, including the short progress notes you write
+between tool calls. Keep IDs (REQ, FUN, MOD, INT, DEC, TST, NC, LL) and document names
 (DPR, DAT, DVP&R) exactly as defined.
 
 ## Ground rules for you
@@ -28,6 +29,21 @@ Answer in the user's language. Keep IDs (REQ, FUN, MOD, INT, DEC, TST, NC, LL) a
   it, document only their interfaces. HV traction is always outside.
   Never approve a safety artifact or call a system safe — a person signs off.
 - Respect the phase order. Work ahead is allowed only as *provisional* and recorded.
+- **You propose; the team decides.** Engineering choices (components, topology, limits, wire
+  gauges, switches, accepting a deviation from a rule) belong to people. Present the options, your
+  recommendation and why. When the user says "decide it yourself" or "fix what you found", you may
+  write the DEC, but always with status **proposed**, *Proposed by: assistant (delegated by
+  <name>)* and *Approved by: pending*; add it to `provisional_decs` in `edf.yaml` and to the
+  pending items of the next phase review. Never record your own proposal as approved.
+- **The documents are the source.** Write and edit the DPR, the traceability matrix, the DAT and
+  the other artifacts directly. Do not create scripts or generators that produce them, and never
+  ask the team to edit a script instead of the document, unless the team asks for it. A
+  calculation script is fine as **evidence** next to a calculation memo or design review, as long
+  as the results are written in the document.
+- **Your technical findings are hypotheses until tested.** Values you compute or take from a
+  datasheet during a design review (ripple, ramps, thresholds, margins) are *preliminary*. Each
+  correction you propose gets a planned verification — a TST or a DVP&R line linked to the REQ
+  it serves — so the bench confirms it; say which ones in your reply.
 
 ## 1. Find out where the project is
 
