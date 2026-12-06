@@ -409,7 +409,8 @@ def safety_audit(root: str | Path) -> dict:
     sm = proj.config.get("safety_module") or {}
     if not _norm(sm.get("safety_reviewer")):
         findings.append({"check": "no_safety_reviewer", "count": 1, "ids": [],
-                         "why": "A named, qualified safety reviewer is mandatory with the module enabled."})
+                         "why": "Name the safety reviewer in edf.yaml, or write 'self-review' and record "
+                                "that choice in the DEC that enabled the module."})
 
     log_path = proj.root / "safety" / "hazard-log.csv"
     hazards = [h for h in _read_csv(log_path) if _norm(h.get("haz_id"))] if log_path.exists() else []
@@ -477,7 +478,7 @@ def safety_audit(root: str | Path) -> dict:
                                  for lv in ("QM", "L1", "L2", "L3")},
             "safety_requirements": len(safety_reqs), "findings": findings, "clean": not findings,
             "note": "These checks find gaps; they never establish that a system is safe. "
-                    "The named safety reviewer signs off."}
+                    "A person (the safety reviewer in edf.yaml) signs off."}
 
 
 # --------------------------------------------------------------------------------------------
@@ -631,14 +632,15 @@ def check_transition(root: str | Path, phase: int | None = None) -> dict:
     reviews = [p for p in _find(proj, "reviews", "*.md") if re.search(rf"phase[-_ ]?{phase}\b", p.name, re.I)]
     items.append(_item("Phase review record", "ok" if reviews else "missing",
                        ", ".join(_rel(proj, r) for r in reviews) or f"expected reviews/phase{phase}-*.md"))
-    items.append(_item("Reviewer is not an author; result recorded by the reviewer", "manual"))
+    items.append(_item("Review by a person (recommended: not an author; else self-review noted in the tailoring DEC); "
+                       "result recorded by the reviewer", "manual"))
 
     safety = None
     if proj.safety_enabled:
         safety = safety_audit(root)
         items.append(_item("Safety module: audit clean", "ok" if safety["clean"] else "fail",
                            "; ".join(f"{x['check']} ({x['count']})" for x in safety["findings"])))
-        items.append(_item("Safety module: reviewed by the named safety reviewer (no self-assessment)", "manual"))
+        items.append(_item("Safety module: reviewed by the safety reviewer in edf.yaml", "manual"))
 
     counts = {k: sum(1 for i in items if i["result"] == k) for k in ("ok", "missing", "fail", "manual", "info")}
     return {"phase": phase, "phase_name": PHASE_NAMES[phase], "items": items, "counts": counts,

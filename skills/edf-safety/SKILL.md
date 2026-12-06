@@ -21,10 +21,12 @@ engineer. Method details: [references/method.md](references/method.md). Template
 ## Enabling
 
 In `edf.yaml`, set `safety_module.enabled: true`, list the safety-critical systems in scope and name
-the **safety reviewer** (qualified, outside the electronics subteam). Record the decision in a DEC:
-which systems, why the team designs them instead of buying a certified/commercial unit, and who
-reviews. If there is no qualified reviewer, say plainly that the module should not be used for that
-system and suggest a commercial unit the rules accept.
+the **safety reviewer**. Recommended: someone qualified who did not design the system (advisor,
+another subsystem, an experienced former member). Record the decision in a DEC: which systems, why
+the team designs them instead of buying a certified/commercial unit, and who reviews. If the team
+has no such person, it may review its own work: write `self-review` as the reviewer, say plainly in
+the DEC what that leaves uncovered, and for L2/L3 systems recommend a commercial unit the rules
+accept or an outside look before competition.
 
 Copy `../../templates/safety/` into the team's `safety/` folder.
 
@@ -39,7 +41,9 @@ Copy `../../templates/safety/` into the team's `safety/` folder.
 4. **Independence:** a safety function must not share a failure mode (power source, protection,
    connector, processor, software) with non-safety functions such as telemetry — unless an analysis
    recorded in a DEC shows the shared part cannot defeat it.
-5. **No self-assessment.** Phase reviews of safety artifacts need the named safety reviewer.
+5. **Review by a person.** Safety artifacts are reviewed by the safety reviewer named in
+   `edf.yaml` — ideally not their author; self-review only when recorded in the DEC. You never
+   sign off.
 6. **No open NC on a safety requirement** at any phase transition — no acceptance by DEC for L2/L3.
 7. The rulebook's safety items (redundancy, arming, kill switches, shutdown circuits) become
    requirements with origin = rule item and level ≥ L2, even when the analysis would rate lower.

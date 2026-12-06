@@ -125,7 +125,8 @@ telemetria, interfaces com o piloto e com a equipe de apoio e a alimentação de
 tensão críticos para a segurança: controladora de voo e failsafes, armamento e acionamento da
 recuperação de foguetes, ignição, parada de emergência, circuito de desligamento. Ele acrescenta às
 mesmas sete fases a análise de perigos, os níveis de integridade L1 a L3, o estado seguro, a
-independência, uma verificação mais rigorosa e um **revisor de segurança independente obrigatório**.
+independência, uma verificação mais rigorosa e um **revisor de segurança** (recomendado: alguém que
+não seja autor).
 É inspirado na ISO 26262 e na IEC 61508, mas não é conformidade com elas, não foi avaliado no TCC, e
 o regulamento da categoria sempre prevalece. A IA organiza a análise; **quem assina a segurança é uma
 pessoa**.

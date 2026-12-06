@@ -13,7 +13,7 @@ project:
 safety_module:                   # optional extension (skill edf-safety), not evaluated in the thesis
   enabled: false
   systems: []                    # safety-critical systems designed by the team
-  safety_reviewer: ""            # qualified, outside the electronics subteam
+  safety_reviewer: ""            # recommended: qualified and not an author; or "self-review" (see DEC)
   decision: ""                   # DEC that enabled it
 
 tailoring_dec: DEC-001           # opening decision: what was reduced and why, which modules go to validation

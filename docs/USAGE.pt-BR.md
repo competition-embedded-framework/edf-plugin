@@ -66,8 +66,9 @@ inventa itens de regra nem valores medidos e marca como *preliminar* o que for e
 > *"Vamos fechar a Fase 2."*
 
 O assistente confere os critérios de transição e prepara o registro de revisão em `reviews/`.
-**Quem aprova é uma pessoa que não escreveu os documentos da fase**, por exemplo outro membro da
-equipe ou o orientador. O resultado é um de três: aprovada, aprovada com pendências, não aprovada.
+**Quem aprova é uma pessoa da equipe**, de preferência alguém que não escreveu os documentos da fase
+(outro membro, o orientador); se não der, os próprios autores revisam e o registro diz
+*autorrevisão*. O resultado é um de três: aprovada, aprovada com pendências, não aprovada.
 O plugin aponta o que falta; ele nunca aprova.
 
 ## 5. Salve no GitHub
@@ -78,9 +79,11 @@ próxima temporada, quem entrar abre a mesma pasta e pergunta *"em que pé está
 ## Sistemas críticos de segurança
 
 Controle de voo, ignição, acionamento de recuperação, parada de emergência, circuito de
-desligamento: esses sistemas só entram no projeto com o **módulo de segurança** ligado e uma
-**pessoa qualificada nomeada como revisora de segurança**. Sem isso, o assistente documenta apenas
-as interfaces deles. Tração de alta tensão fica sempre fora. O assistente nunca declara um sistema
+desligamento: esses sistemas só entram no projeto com o **módulo de segurança** ligado. Ele
+acrescenta análise de perigos e ensaios mais rigorosos e pede que a equipe indique um **revisor de
+segurança** (recomendado: alguém qualificado que não projetou o sistema; se não houver, uma
+autorrevisão registrada em um DEC). Sem o módulo, o assistente documenta apenas as interfaces
+deles. Tração de alta tensão fica sempre fora. O assistente nunca declara um sistema
 seguro.
 
 ## Regras para a equipe

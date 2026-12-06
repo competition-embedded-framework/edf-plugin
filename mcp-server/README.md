@@ -6,7 +6,7 @@ which IDs are referenced but never defined, whether a phase's artifacts exist, t
 the validation coverage, the gaps in the hazard log.
 
 It **never approves** anything. Items that need human judgement come back as `manual`; phases are
-approved by the reviewer, safety by the named safety reviewer.
+approved by a person of the team, safety by the safety reviewer named in `edf.yaml`.
 
 ## Tools
 

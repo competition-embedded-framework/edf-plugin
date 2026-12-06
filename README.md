@@ -117,7 +117,8 @@ telemetry, driver and crew interfaces, and their power distribution.
 **Optional safety module** (`skills/edf-safety`): brings safety-critical low-voltage systems into
 scope — flight controllers and failsafes, rocket arming and recovery deployment, ignition, e-stops,
 shutdown circuits. It adds hazard analysis, integrity levels L1–L3, safe states, independence,
-stricter verification and a **mandatory independent safety reviewer** to the same seven phases.
+stricter verification and a **safety reviewer** (recommended: someone who is not an author) to the
+same seven phases.
 It is inspired by ISO 26262 / IEC 61508 but is not compliance with them, was not evaluated in the
 thesis, and the category's rulebook always prevails. The AI organises the analysis; **a person signs
 off safety**.

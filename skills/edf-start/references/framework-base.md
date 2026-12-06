@@ -18,7 +18,7 @@ or throttle. With the base framework alone, document only the *interfaces* with 
 
 **Optional safety module** (`edf-safety`): a team may bring safety-critical low-voltage systems into
 scope by enabling it in `edf.yaml`. It adds hazard analysis, integrity levels (L1–L3), safe states,
-independence, stricter verification and a mandatory independent safety reviewer to the same seven
+independence, stricter verification and a recommended safety reviewer to the same seven
 phases. It is an extension **not evaluated in the thesis**, not compliance with any safety standard,
 and the rulebook prevails. High-voltage traction stays outside in all cases.
 
@@ -110,13 +110,13 @@ are all accepted — all of them leave a record, even a few lines long.
 
 ## Phase review
 
-Conducted by a member who **did not** produce the artifacts, with the author. The reviewer applies
-the phase checklist and inspects each artifact against its minimum structure. Result: approved,
-approved with pending items (each with owner and deadline), or not approved. Central question:
-*can someone who did not do this work understand it?* With a single electronics member, the
-reviewer can come from another subsystem or be the faculty advisor. With no reviewer available, the
-review is recorded as a self-assessment listing the criteria without evidence, and an external
-review is scheduled.
+Conducted by the team at the end of each phase. The reviewer applies the phase checklist and
+inspects each artifact against its minimum structure. Result: approved, approved with pending items
+(each with owner and deadline), or not approved. Central question: *can someone who did not do this
+work understand it?* **Recommended:** a reviewer who did not produce the artifacts — another member,
+another subsystem, the faculty advisor. **When that is not practical**, the authors review their own
+work: the record says *self-review*, lists the criteria without evidence, and the choice is noted
+in the tailoring DEC. Either way, a person decides — never the assistant.
 
 ## Tailoring: formality proportional to reach in time
 

@@ -5,7 +5,7 @@
 | Date | |
 | Artifacts and versions under review | e.g. DPR v0.9, traceability matrix v0.1 |
 | Author(s) | |
-| Reviewer | Someone who did not produce the artifacts. If none: "self-assessment" + scheduled external review |
+| Reviewer | Recommended: someone who did not produce the artifacts. Otherwise the authors: write "self-review" |
 | Tailoring in force | DEC-… |
 
 ## Criteria

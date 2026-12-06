@@ -57,7 +57,7 @@ de-energised"). Safety goals are refined into **safety requirements** (REQ with 
 | Component-level FMEA of the safety boards | — | ● | ● |
 | Redundancy or hardware interlock not depending on software | — | recommended | ● |
 | Test to failure (with a spare unit) | — | recommended | ● |
-| Reviewer | safety reviewer | safety reviewer, outside the subteam | safety reviewer + faculty/competition expert |
+| Reviewer (recommended) | safety reviewer | safety reviewer who is not an author | safety reviewer + faculty/competition expert |
 | Prefer a certified/commercial unit accepted by the rules | consider | consider strongly | **default choice** unless justified in a DEC |
 
 Hierarchy of controls when choosing a measure: eliminate → hardware/physical → software →
@@ -91,7 +91,7 @@ Every failure mode that reaches a HAZ of L1+ needs a measure or a reviewed justi
 - [ ] FMEA actions closed or justified
 - [ ] Every safety requirement tested (Phase 6) and fault-injection results recorded
 - [ ] No open NC on a safety requirement
-- [ ] Review signed by the named safety reviewer — **no self-assessment**
+- [ ] Review signed by the safety reviewer named in `edf.yaml` (self-review only if recorded in a DEC)
 
 ## §8 Safety summary (Phase 7, and before every competition)
 

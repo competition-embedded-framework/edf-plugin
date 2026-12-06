@@ -16,14 +16,15 @@ structure and list the findings with evidence (file and line/section). The **dec
 approved with pending items, not approved — belongs to the human reviewer. Say so, and never record a
 review as approved on your own.
 
-Ask who the reviewer is. If the only candidates wrote the artifacts, the review needs someone from
-outside the subteam (another subsystem, the advisor). If nobody is available, record it as a
-**self-assessment**, list the criteria without evidence, and schedule an external review.
+Ask who the reviewer is. **Recommend** someone who did not write the artifacts (another member,
+another subsystem, the advisor): fresh eyes catch what the authors no longer see. It is not
+mandatory: if the team prefers or has nobody else, the authors review it themselves — record it as
+**self-review**, list the criteria without evidence, and check the choice is in the tailoring DEC.
 
 **Safety artifacts** (when `safety_module.enabled` is true): add the checklist of
-`../edf-safety/references/method.md` §7. These reviews need the **named safety reviewer** — no
-self-assessment, no pending items on safety requirements, and no NC on an L2/L3 requirement
-accepted by DEC.
+`../edf-safety/references/method.md` §7. Ask for the safety reviewer named in `edf.yaml` (if the
+team chose self-review, say again what an outside look would add for L2/L3). No pending items on
+safety requirements, and no NC on an L2/L3 requirement accepted by DEC.
 
 ## Procedure
 

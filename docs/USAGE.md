@@ -66,8 +66,9 @@ assistant does not invent rule items or measured values and marks estimates as *
 > *"Let's close Phase 2."*
 
 The assistant checks the transition criteria and prepares the review record in `reviews/`. **The
-phase is approved by someone who did not write its documents**, such as another team member or the
-advisor. The result is one of three: approved, approved with open items, not approved. The plugin
+phase is approved by a person of the team** — preferably someone who did not write its documents
+(another member, the advisor); if that is not practical, the authors review it themselves and the
+record says *self-review*. The result is one of three: approved, approved with open items, not approved. The plugin
 points out what is missing; it never approves.
 
 ## 5. Save to GitHub
@@ -78,8 +79,10 @@ season, whoever joins opens the same folder and asks *"where is the project at?"
 ## Safety-critical systems
 
 Flight controller, ignition, recovery deployment, emergency stop, shutdown circuit: these enter the
-project only with the **safety module** enabled and a **qualified person named as safety
-reviewer**. Without that, the assistant documents only their interfaces. High-voltage traction is
+project only with the **safety module** enabled, which adds hazard analysis and stricter tests and
+asks the team to name a **safety reviewer** (recommended: someone qualified who did not design the
+system; otherwise a self-review recorded in a DEC). Without the module, the assistant documents only
+their interfaces. High-voltage traction is
 always out of scope. The assistant never declares a system safe.
 
 ## Rules for the team
