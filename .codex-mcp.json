@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "edf": {
+      "command": "python",
+      "args": [
+        "-m",
+        "edf_mcp.server"
+      ],
+      "cwd": ".",
+      "env": {
+        "PYTHONPATH": "mcp-server/src"
+      }
+    }
+  }
+}

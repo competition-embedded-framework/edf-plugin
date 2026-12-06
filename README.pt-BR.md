@@ -54,7 +54,7 @@ Histórico de versões: [Releases](https://github.com/competition-embedded-frame
 | `templates/` | Estrutura do projeto, um [workflow do GitHub Actions](templates/ci/edf-check.yml) que verifica a cada push, documentos das fases, registros (DEC, NC, LL, TST), ata de revisão, matriz de rastreabilidade e segurança (lista de perigos, FMEA, resumo de segurança) |
 | `mcp-server/` | [Servidor MCP e linha de comando](mcp-server/README.md) com verificações determinísticas: auditoria da rastreabilidade, critério de transição, próximo identificador livre, cobertura, auditoria de segurança, um **relatório visual** com a evolução ao longo do tempo (HTML, que pode ser impresso em PDF), importação e exportação de planilhas (Excel, Google Sheets) e um diagnóstico (`doctor`) |
 | `profiles/` | Exemplos: [Baja SAE](profiles/baja-sae.yaml), [Fórmula SAE](profiles/formula-sae.yaml), [drones](profiles/drone-uav.yaml), [foguetemodelismo](profiles/rocketry.yaml) e o [modelo](profiles/_template.yaml) para qualquer outra |
-| `.claude-plugin/`, `plugin.json`, `.agents/plugins/` | Manifestos e marketplaces para o Claude e para a OpenAI (Codex, ChatGPT), sobre os mesmos arquivos |
+| `.claude-plugin/`, `.codex-plugin/`, `.agents/plugins/` | Manifestos e marketplaces para o Claude e para a OpenAI (Codex, ChatGPT), sobre os mesmos arquivos |
 | `scripts/build_skill_zips.py` | Gera um ZIP independente por skill, para envio (claude.ai, ChatGPT) |
 | `project-kit/`, `scripts/build_project_kit.py` | Kit de Projeto: instruções + arquivos de conhecimento para chats sem skills (planos grátis) |
 
@@ -79,8 +79,8 @@ computador. Sem ele as skills continuam funcionando e as verificações são fei
 `pip install` (o servidor tem um transporte MCP embutido e uma cópia do PyYAML). No plugin, conecte
 o **edf** na aba *Connectors*. Onde as ferramentas ainda não aparecerem, as skills fazem as mesmas
 verificações pela linha de comando do plugin.
-Testado no Claude Code; nos outros apps, confira se as ferramentas `edf` aparecem e, se não, use a
-configuração manual abaixo.
+Testado no Claude Code e no app desktop do ChatGPT/Codex; nos outros apps, confira se as ferramentas
+`edf` aparecem e, se não, use a configuração manual abaixo.
 ² O ChatGPT no navegador só se conecta a servidores MCP hospedados na internet.
 
 **Claude Code**
@@ -103,7 +103,7 @@ codex plugin marketplace add competition-embedded-framework/edf-plugin
 
 e instale o **edf** pelo `/plugins`. O **app desktop do ChatGPT** mostra o mesmo marketplace no
 diretório de Plugins. O repositório tem os dois manifestos (`.claude-plugin/` para o Claude,
-`plugin.json` + `.agents/plugins/marketplace.json` para a OpenAI) sobre as mesmas skills e modelos.
+`.codex-plugin/` + `.agents/plugins/marketplace.json` para a OpenAI) sobre as mesmas skills e modelos.
 
 **claude.ai ou ChatGPT no navegador**: baixe os ZIPs da
 [última release](https://github.com/competition-embedded-framework/edf-plugin/releases/latest), um

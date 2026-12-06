@@ -54,7 +54,7 @@ Version history: [Releases](https://github.com/competition-embedded-framework/ed
 | `templates/` | Project skeleton, a [GitHub Actions workflow](templates/ci/edf-check.yml) for automatic checks on every push, phase documents, records (DEC, NC, LL, TST), review record, traceability matrix, safety (hazard log, FMEA, safety summary) |
 | `mcp-server/` | [MCP server and CLI](mcp-server/README.md) with deterministic checks: traceability audit, transition criterion, next free ID, coverage, safety audit, a **visual status report** with its evolution over time (HTML, printable to PDF), spreadsheet import/export (Excel, Google Sheets) and a self-check (`doctor`) |
 | `profiles/` | Examples: [Baja SAE](profiles/baja-sae.yaml), [Formula SAE](profiles/formula-sae.yaml), [drones](profiles/drone-uav.yaml), [rocketry](profiles/rocketry.yaml), and the [template](profiles/_template.yaml) for anything else |
-| `.claude-plugin/`, `plugin.json`, `.agents/plugins/` | Manifests and marketplaces for Claude and for OpenAI (Codex, ChatGPT), over the same files |
+| `.claude-plugin/`, `.codex-plugin/`, `.agents/plugins/` | Manifests and marketplaces for Claude and for OpenAI (Codex, ChatGPT), over the same files |
 | `scripts/build_skill_zips.py` | Builds one standalone ZIP per skill for upload (claude.ai, ChatGPT) |
 | `project-kit/`, `scripts/build_project_kit.py` | Project kit: instructions + knowledge files for chats without skills (free plans) |
 
@@ -100,7 +100,7 @@ codex plugin marketplace add competition-embedded-framework/edf-plugin
 
 then install **edf** from `/plugins`. The **ChatGPT desktop app** lists the same marketplace in its
 Plugins directory. The repository carries both manifests (`.claude-plugin/` for Claude,
-`plugin.json` + `.agents/plugins/marketplace.json` for OpenAI) over the same skills and templates.
+`.codex-plugin/` + `.agents/plugins/marketplace.json` for OpenAI) over the same skills and templates.
 
 **claude.ai or ChatGPT in the browser** — download the ZIPs from the
 [latest release](https://github.com/competition-embedded-framework/edf-plugin/releases/latest), one
