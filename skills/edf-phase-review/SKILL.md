@@ -47,6 +47,13 @@ accepted by DEC.
 7. After the reviewer's decision: bump the approved documents to v1.0 (or next minor), update
    `edf.yaml`, and turn provisional DECs from this phase into approved or superseded.
 
+## With the MCP tools
+
+If the `edf` tools are available, run `check_transition` (phase) and `trace_audit` first and build
+the review record from their output — `ok`/`missing`/`fail` items are facts, `manual` items are the
+ones you inspect and the reviewer judges. With the safety module, also `safety_audit`. Never turn a
+clean tool result into "approved": the tools do not read for meaning.
+
 ## Traceability audit
 
 Read the matrix (`trace/traceability.csv`) and the artifacts. Report, by ID:

@@ -57,6 +57,13 @@ Copy `../../templates/safety/` into the team's `safety/` folder.
 | 6 | Every safety requirement tested; fault injection for each hazard's causes; L3 test to failure; tests repeated on every release touching safety code | Safety test records |
 | 7 | Safety summary (light safety case); operating and inspection procedures; safety lessons | Safety summary |
 
+## Tools
+
+With the `edf` MCP server: `safety_level` computes the level from the team's S/E/C judgements;
+`safety_audit` lists hazard-log gaps (missing goal, safe state, requirements, tests, levels below
+the table, safety requirements without test or hazard, missing reviewer). A clean audit means *no
+gaps found by counting* — never "safe".
+
 ## Workflow with the team
 
 1. Run method §1–§3 with the people who know the system (operators, pilots, the subsystem owner).

@@ -1,0 +1,7 @@
+req_id,title,family,safety_level,priority,version,origin,planned_method,allocation_fun,allocation_mod,allocation_int,design_item,verification_tst,result,evidence,status,notes
+REQ-001,Log all variables,logging,,high,1.0,DPR 5,test,FUN-01,MOD-01,,firmware/logger.c,TST-001,,,,
+REQ-002,Dash refresh,interface,,medium,1.0,Driver,demonstration,,,,,,,,,
+REQ-003,Range,telemetry,,low,1.0,,analysis,FUN-02,,INT-01,,,,,,
+REQ-003.1,Range of MOD-01,telemetry,,low,1.0,DAT 6,test,FUN-02,MOD-01,,,,,,,
+REQ-005.1,Orphan derived,power,,low,1.0,DAT 6,magic,FUN-03,,,,,,,,
+REQ-004,No deployment in boost,safety,L2,high,1.0,HAZ-001,inspection,FUN-04,MOD-01,,firmware/recovery.c,,,,,

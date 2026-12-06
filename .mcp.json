@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "edf": {
+      "command": "python",
+      "args": ["-m", "edf_mcp.server"],
+      "env": {
+        "PYTHONPATH": "${CLAUDE_PLUGIN_ROOT}/mcp-server/src",
+        "EDF_PLUGIN_ROOT": "${CLAUDE_PLUGIN_ROOT}"
+      }
+    }
+  }
+}

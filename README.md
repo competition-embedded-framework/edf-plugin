@@ -37,6 +37,7 @@ values. Estimates are marked preliminary with a revision condition.
 | `skills/edf-profile` | Create or adapt a profile for any category |
 | `skills/edf-safety` | Optional safety module for safety-critical systems |
 | `templates/` | Project skeleton, phase documents, records (DEC, NC, LL, TST), review record, traceability matrix, safety (hazard log, FMEA, safety summary) |
+| `mcp-server/` | [MCP server and CLI](mcp-server/README.md) with deterministic checks: traceability audit, transition criterion, next free ID, coverage, safety audit |
 | `profiles/` | Examples: [Baja SAE](profiles/baja-sae.yaml), [Formula SAE](profiles/formula-sae.yaml), [drones](profiles/drone-uav.yaml), [rocketry](profiles/rocketry.yaml), and the [template](profiles/_template.yaml) for anything else |
 
 ## Install
@@ -49,6 +50,10 @@ values. Estimates are marked preliminary with a revision condition.
 ```
 
 Then, in your team's repository: *"Let's start the electronics project with EDF"*.
+
+The plugin also registers the **`edf` MCP server** (deterministic checks). It needs Python ≥ 3.10
+and `pip install "mcp>=1.2" pyyaml`; without them the skills still work and the checks are done by
+hand. Details and setup for other MCP clients: [mcp-server/README.md](mcp-server/README.md).
 
 **Claude apps (claude.ai, desktop)** — zip each folder under `skills/` and upload it in
 Settings → Capabilities → Skills. Keep `templates/` and `profiles/` in your project files or
@@ -76,9 +81,8 @@ High-voltage traction is outside in every case.
 
 ## Roadmap
 
-1. ~~Skills, templates and profiles~~ (v0.1)
-2. **MCP server** with deterministic checks that work in any MCP client: traceability coverage,
-   transition-criterion checklist, ID allocation, DVP&R summary
+1. ~~Skills, templates, profiles~~ (v0.1) and ~~safety module~~ (v0.2)
+2. ~~**MCP server** with deterministic checks~~ (v0.3) — also usable as a CLI in CI
 3. **Optional knowledge search** over the team's own material (rulebooks, datasheets, past cycles)
    as an MCP tool
 4. Validation with a team of another category

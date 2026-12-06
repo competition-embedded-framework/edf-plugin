@@ -37,6 +37,7 @@ valor medido. Estimativas ficam marcadas como preliminares, com condição de re
 | `skills/edf-profile` | Cria ou adapta o perfil de qualquer categoria |
 | `skills/edf-safety` | Módulo de segurança opcional, para sistemas críticos |
 | `templates/` | Estrutura do projeto, documentos das fases, registros (DEC, NC, LL, TST), ata de revisão, matriz de rastreabilidade e segurança (lista de perigos, FMEA, resumo de segurança) |
+| `mcp-server/` | [Servidor MCP e linha de comando](mcp-server/README.md) com verificações determinísticas: auditoria da rastreabilidade, critério de transição, próximo identificador livre, cobertura, auditoria de segurança |
 | `profiles/` | Exemplos: [Baja SAE](profiles/baja-sae.yaml), [Fórmula SAE](profiles/formula-sae.yaml), [drones](profiles/drone-uav.yaml), [foguetemodelismo](profiles/rocketry.yaml) e o [modelo](profiles/_template.yaml) para qualquer outra |
 
 ## Instalação
@@ -49,6 +50,11 @@ valor medido. Estimativas ficam marcadas como preliminares, com condição de re
 ```
 
 Depois, no repositório da equipe: *"Vamos começar o projeto de eletrônica com o EDF"*.
+
+O plugin também registra o **servidor MCP `edf`**, com as verificações determinísticas. Ele precisa
+de Python 3.10 ou mais novo e de `pip install "mcp>=1.2" pyyaml`; sem isso as skills continuam
+funcionando e as verificações são feitas à mão. Detalhes e configuração para outros clientes MCP em
+[mcp-server/README.md](mcp-server/README.md).
 
 **Apps do Claude (claude.ai, desktop)**: compacte cada pasta de `skills/` em um .zip e envie em
 Configurações → Capacidades → Skills. Mantenha `templates/` e `profiles/` nos arquivos do projeto
@@ -80,10 +86,9 @@ A tração de alta tensão fica fora em qualquer caso.
 
 ## Próximos passos
 
-1. ~~Skills, modelos e perfis~~ (v0.1)
-2. **Servidor MCP** com verificações determinísticas que funcionam em qualquer cliente MCP:
-   cobertura da rastreabilidade, lista do critério de transição, alocação de identificadores,
-   resumo do DVP&R
+1. ~~Skills, modelos e perfis~~ (v0.1) e ~~módulo de segurança~~ (v0.2)
+2. ~~**Servidor MCP** com verificações determinísticas~~ (v0.3), que também roda pela linha de
+   comando, em integração contínua
 3. **Busca opcional no material da própria equipe** (regulamentos, folhas de dados, ciclos
    anteriores) como ferramenta do MCP
 4. Validação com uma equipe de outra categoria

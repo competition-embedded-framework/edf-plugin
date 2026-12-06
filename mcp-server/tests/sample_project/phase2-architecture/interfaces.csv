@@ -1,0 +1,3 @@
+int_id,origin,destination,type,medium_protocol_rate,connector_pinout,content_ref,reqs,owner
+INT-01,MOD-01,Ground station,data,LoRa 915 MHz,,,REQ-003,Ana
+INT-02,MOD-01,Battery,power,,,,,

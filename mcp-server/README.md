@@ -1,0 +1,91 @@
+# edf-mcp — deterministic checks of the Embedded Design Framework
+
+An MCP server (and a CLI) that reads a team's EDF repository — the folder with `edf.yaml` — and
+answers the questions an AI should **not** answer by eyeballing: which requirements have no test,
+which IDs are referenced but never defined, whether a phase's artifacts exist, the next free ID,
+the validation coverage, the gaps in the hazard log.
+
+It **never approves** anything. Items that need human judgement come back as `manual`; phases are
+approved by the reviewer, safety by the named safety reviewer.
+
+## Tools
+
+| Tool | What it returns |
+|---|---|
+| `project_status` | Current phase, phase statuses, open NCs, provisional DECs, safety module |
+| `trace_audit` | Traceability gaps by ID, by the columns each phase must have filled |
+| `check_transition` | Deterministic part of a phase's transition criterion + `manual` items |
+| `coverage` | Share of requirements (and critical ones) verified; failed and not-tested lists; DVP&R counts |
+| `next_id` | Next free REQ/FUN/MOD/INT/DEC/TST/NC/LL/HAZ, or the next derived REQ-nnn.n (IDs are never reused) |
+| `create_record` | New DEC/NC/LL/TST file in `records/` from the template, with the next ID (never overwrites) |
+| `safety_level` | QM/L1/L2/L3 from S, E, C (safety module table) |
+| `safety_audit` | Hazard log gaps, safety requirements without test or hazard, levels below the table |
+| `list_templates`, `get_template` | The plugin's artifact templates |
+| `list_profiles`, `get_profile` | The competition profiles (open list) |
+
+"Critical" = `priority` high/critical in the matrix, or `safety_level` L1–L3.
+
+## How the repository is read
+
+- `edf.yaml` — project state and safety module flag
+- `trace/traceability.csv` — one row per requirement (columns as in `templates/trace/`)
+- `records/` — DEC, NC, LL, TST files named `<ID>-<slug>.md`
+- `phaseN-*/` — phase artifacts (DPR, DAT, interfaces, BOM, DVP&R…), found by name pattern
+- `reviews/phaseN-*.md` — phase review records
+- `safety/hazard-log.csv` — with the safety module
+
+An ID counts as **defined** where it is the first cell of a table row, in a heading, in a file name
+or in the first column of a CSV; anywhere else it is a **reference**. `data/`, `_history/`, `.git/`
+and build folders are skipped.
+
+## Install
+
+Needs Python ≥ 3.10.
+
+```bash
+pip install "mcp>=1.2" pyyaml
+```
+
+**With the Claude Code plugin**, the server is registered by the plugin's `.mcp.json` (it runs
+`python -m edf_mcp.server` with the plugin's `mcp-server/src` on `PYTHONPATH`). Nothing else to do
+once the two packages above are installed.
+
+**Any other MCP client** (Claude Desktop, Cursor, VS Code, ChatGPT connectors that take stdio…):
+
+```json
+{
+  "mcpServers": {
+    "edf": {
+      "command": "python",
+      "args": ["-m", "edf_mcp.server"],
+      "env": { "PYTHONPATH": "/path/to/edf-plugin/mcp-server/src",
+               "EDF_PLUGIN_ROOT": "/path/to/edf-plugin" }
+    }
+  }
+}
+```
+
+or `pip install ./mcp-server` and use the `edf-mcp` command.
+
+## CLI and CI
+
+The same checks without any AI:
+
+```bash
+PYTHONPATH=mcp-server/src python -m edf_mcp.cli gate --root path/to/team-repo
+python -m edf_mcp.cli audit | coverage | safety | status | next-id REQ [--parent REQ-012]
+```
+
+`audit`, `gate` and `safety` exit with code 1 when they find problems, so a GitHub Actions job can
+block a merge that leaves a requirement without a test.
+
+## Tests
+
+Only PyYAML needed:
+
+```bash
+cd mcp-server && python -m unittest discover -s tests -v
+```
+
+`tests/sample_project/` is a small project with planted gaps; it doubles as an example of the
+repository layout.

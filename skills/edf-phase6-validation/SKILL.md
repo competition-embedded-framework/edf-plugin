@@ -66,7 +66,8 @@ test records; NC records; traceability matrix with results.
 6. **Validation report.** Summarise the DVP&R per requirement: passed, failed, not tested (with
    justification). Two coverage indicators: **share of requirements verified** and **share of
    critical requirements verified**. Fill the traceability matrix (TST, result, record reference).
-   Closed NCs and process lessons feed Phase 7.
+   Closed NCs and process lessons feed Phase 7. With the `edf` MCP tools, take the indicators from
+   `coverage` instead of counting by hand.
 
 DVP&R columns — *Plan:* TST; REQs verified; method; level; procedure and standard; acceptance
 criterion; samples; owner; planned event. *Report:* execution date; configuration tested; measured

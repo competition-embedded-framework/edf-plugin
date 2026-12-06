@@ -1,0 +1,12 @@
+project: {name: "Sample telemetry", team: "Sample team", cycle: "2027", electronics_members: 2, reviewer: "Advisor"}
+safety_module: {enabled: true, systems: ["recovery deployment"], safety_reviewer: "Advisor", decision: DEC-002}
+tailoring_dec: DEC-001
+phases:
+  1-prerequisites:     {status: approved}
+  2-architecture:      {status: approved}
+  3-hardware-firmware: {status: in-progress}
+  4-software-hmi:      {status: not-started}
+  5-power:             {status: not-started}
+  6-validation:        {status: not-started}
+  7-documentation:     {status: not-started}
+open_ncs: [NC-001]

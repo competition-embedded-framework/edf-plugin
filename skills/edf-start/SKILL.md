@@ -88,7 +88,15 @@ Then:
 6. Tell the team the next step: Phase 1, starting with the regulatory reading and the variable
    selection.
 
-## 3. Keeping `edf.yaml` honest
+## 3. Deterministic tools (MCP server `edf`)
+
+If the `edf` MCP tools are available, **use them instead of counting or numbering by hand**:
+`project_status` (step 1), `next_id` before creating any REQ/FUN/MOD/INT/DEC/TST/NC/LL/HAZ,
+`create_record` for DEC/NC/LL/TST files, `trace_audit`, `check_transition`, `coverage`,
+`safety_level` and `safety_audit`. They find gaps; they never approve. Without the server, the same
+checks run as `python -m edf_mcp.cli …` (see the plugin's `mcp-server/README.md`), or by hand.
+
+## 4. Keeping `edf.yaml` honest
 
 Update `edf.yaml` at every event: a phase review, an approved DEC, a new NC, a baseline. It is the
 first file a new member reads, so it must say the truth about the project's state — including

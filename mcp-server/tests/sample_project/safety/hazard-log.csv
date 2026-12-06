@@ -1,0 +1,4 @@
+haz_id,system,function,operating_phase,failure_type,hazardous_event,consequence,S,E,C,level,rule_item,safety_goal,safe_state,measures,reqs,tests,status,notes
+HAZ-001,recovery,deploy,boost,commission,Main deploys during boost,Vehicle lost over spectators,3,3,3,L2,,No deployment while accelerating,Outputs disarmed,Accel lockout,REQ-004,,open,
+HAZ-002,telemetry,transmit,descent,omission,No position after landing,Vehicle not found,1,2,2,QM,,,,,,,open,
+HAZ-003,recovery,deploy,apogee,omission,No deployment,Ballistic descent,3,2,3,L2,Rule 4.1,,,,REQ-099,,open,
