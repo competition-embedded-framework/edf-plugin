@@ -152,5 +152,7 @@ Baja team: [baja-can-telemetry](https://github.com/competition-embedded-framewor
 Calebe Mignella Gutirrez ([CalebeMG](https://github.com/CalebeMG)) and Rodrigo Massao Tibana
 ([massaotibana](https://github.com/massaotibana)). Advisor: Prof. Dr. Renato Machado Monaro.
 
-[CC BY 4.0](LICENSE) — use and adapt for your team; credit the authors. Bundled third-party code:
+[Non-commercial licenses](LICENSE): content under CC BY-NC-SA 4.0 and code under PolyForm
+Noncommercial 1.0.0. Use and adapt for your team, credit the authors; commercial use requires their
+permission. Bundled third-party code:
 PyYAML (MIT), see [mcp-server/src/edf_mcp/_vendor](mcp-server/src/edf_mcp/_vendor/README.md).

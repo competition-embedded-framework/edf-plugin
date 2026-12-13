@@ -161,5 +161,7 @@ Equipe Poli Baja: [baja-can-telemetry](https://github.com/competition-embedded-f
 Calebe Mignella Gutirrez ([CalebeMG](https://github.com/CalebeMG)) e Rodrigo Massao Tibana
 ([massaotibana](https://github.com/massaotibana)). Orientador: Prof. Dr. Renato Machado Monaro.
 
-[CC BY 4.0](LICENSE): use e adapte para a sua equipe, só dê o crédito aos autores. Código
+[Licenças sem uso comercial](LICENSE): conteúdo sob CC BY-NC-SA 4.0 e código sob PolyForm
+Noncommercial 1.0.0. Use e adapte para a sua equipe, dando o crédito; uso comercial só com
+autorização dos autores. Código
 de terceiros incluído: PyYAML (MIT), veja [mcp-server/src/edf_mcp/_vendor](mcp-server/src/edf_mcp/_vendor/README.md).
